@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triagem Odontológica e Estética no WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: conversa do paciente (celular) à esquerda, painel da clínica à direita; no celular, abas. */
+:root {
+  --bg: #eef2f1;
+  --surface: #ffffff;
+  --surface-2: #f4f8f7;
+  --ink: #132422;
+  --muted: #546b68;
+  --line: #d2dfdc;
+  --brand: #0f6b64;
+  --brand-ink: #ffffff;
+  --brand-soft: #d9efec;
+  --chat-bg: #e2eae8;
+  --bubble-in: #ffffff;
+  --bubble-out: #cdebe6;
+  --alta: #b3261e;   --alta-soft: #f9e1df;
+  --media: #945d00;  --media-soft: #f9ecd4;
+  --baixa: #2c6742;  --baixa-soft: #ddf0e4;
+  --ok: #256a41;     --ok-soft: #d8efe0;
+  --info: #0f6b64;   --info-soft: #d9efec;
+  --focus: #158f85;
+  --font-body: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1615; --surface: #152120; --surface-2: #1b2a28; --ink: #e5f0ee; --muted: #93aba8; --line: #293d3a;
+    --brand: #4ec4b8; --brand-ink: #0a1917; --brand-soft: #173835;
+    --chat-bg: #101b1a; --bubble-in: #1d2d2b; --bubble-out: #17433e;
+    --alta: #f28b82; --alta-soft: #3d1d1a; --media: #e7b75f; --media-soft: #382a13; --baixa: #88cc9e; --baixa-soft: #1a3022;
+    --ok: #88cc9e; --ok-soft: #1a3022; --info: #6cd6cb; --info-soft: #173835; --focus: #5ad0c4;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 32px;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px; }
+
+/* Cabeçalho */
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.top h1 { font-size: 1.5rem; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.top p { margin: 4px 0 0; color: var(--muted); max-width: 66ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+.modos { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px; margin-top: 12px; }
+.modos button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--muted); }
+.modos button[aria-pressed="true"] { background: var(--brand-soft); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+.btn:hover { border-color: var(--brand); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn.primary:hover { filter: brightness(1.08); }
+
+/* Abas (celular) */
+.tabs { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px; gap: 4px; }
+.tabs button { flex: 1; border: 0; background: transparent; padding: 8px; border-radius: 7px; font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--muted); position: relative; }
+.tabs button[aria-selected="true"] { background: var(--brand-soft); color: var(--ink); }
+.tabs .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--alta); margin-left: 6px; vertical-align: middle; }
+
+.grid { display: grid; grid-template-columns: minmax(320px, 405px) minmax(0, 1fr); gap: 20px; align-items: start; }
+
+/* Celular / conversa */
+.phone { background: var(--chat-bg); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; height: 685px; box-shadow: 0 10px 30px -18px rgba(10, 40, 35, 0.45); }
+.phone-head { background: var(--brand); color: var(--brand-ink); padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--brand-ink); color: var(--brand); display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; flex: none; }
+.phone-head b { display: block; font-size: 0.95rem; line-height: 1.2; }
+.phone-head small { opacity: 0.88; font-size: 0.77rem; }
+.msgs { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; }
+.day { align-self: center; font-size: 0.72rem; background: var(--surface); color: var(--muted); padding: 2px 10px; border-radius: 6px; margin-bottom: 6px; }
+.msg { max-width: 85%; padding: 7px 10px 5px; border-radius: 10px; font-size: 0.92rem; line-height: 1.42; overflow-wrap: anywhere; animation: pop 0.18s ease-out; }
+.msg.in { align-self: flex-start; background: var(--bubble-in); border-top-left-radius: 3px; }
+.msg.out { align-self: flex-end; background: var(--bubble-out); border-top-right-radius: 3px; }
+.msg ul { margin: 4px 0; padding-left: 18px; }
+.msg .t { display: block; text-align: right; font-size: 0.68rem; color: var(--muted); margin-top: 2px; font-family: var(--font-mono); }
+.anexo { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.anexo svg { flex: none; }
+.typing { align-self: flex-start; background: var(--bubble-in); border-radius: 10px; padding: 10px 12px; display: flex; gap: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: 0.15s; } .typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@keyframes pop { from { transform: translateY(4px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .msg, .typing i { animation: none; } .msgs { scroll-behavior: auto; } }
+
+.composer { background: var(--surface); border-top: 1px solid var(--line); padding: 8px; display: grid; gap: 8px; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick:empty { display: none; }
+.quick button { border: 1px solid var(--brand); color: var(--brand); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.quick button:hover { background: var(--brand-soft); }
+.entry { display: flex; gap: 6px; }
+.entry input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 8px 14px; }
+.entry input:disabled { opacity: 0.6; }
+.entry button { border: 0; background: var(--brand); color: var(--brand-ink); border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; flex: none; }
+.entry button:disabled { opacity: 0.4; cursor: default; }
+
+/* Painel da clínica */
+.panel { display: grid; gap: 16px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.case-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.case-head h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+.case-head .num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap; }
+.pill.alta { background: var(--alta-soft); color: var(--alta); }
+.pill.media { background: var(--media-soft); color: var(--media); }
+.pill.baixa { background: var(--baixa-soft); color: var(--baixa); }
+.pill.none { background: var(--surface-2); color: var(--muted); }
+.pill.st-andamento { background: var(--info-soft); color: var(--info); }
+.pill.st-pronto { background: var(--ok-soft); color: var(--ok); }
+.pill.st-humano { background: var(--media-soft); color: var(--media); }
+
+.meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.meter span { display: block; font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.meter b { font-family: var(--font-mono); font-size: 1.12rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; padding-top: 16px; }
+.sec h3 { margin: 0 0 8px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.sec.full { grid-column: 1 / -1; }
+dl.kv { margin: 0; display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 5px 12px; font-size: 0.9rem; }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.empty { color: var(--muted); font-size: 0.88rem; font-style: italic; margin: 0; }
+ul.sinais, ul.docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 0.9rem; }
+ul.sinais li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
+ul.sinais .pill { margin-top: 1px; min-width: 52px; text-align: center; }
+ul.docs li { display: flex; gap: 8px; align-items: flex-start; }
+.chk { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--line); flex: none; display: grid; place-items: center; margin-top: 2px; }
+.chk.ok { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.docs .pend { color: var(--muted); }
+.resumo { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 0.92rem; margin: 0; }
+.resumo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.next { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 0.92rem; }
+
+.voz-banner {
+  background: var(--brand-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+  font-size: 0.86rem; display: flex; align-items: center; gap: 10px;
+}
+.voz-banner strong { color: var(--ink); }
+
+/* Fila */
+.fila h2 { margin: 0 0 4px; font-size: 1rem; }
+.fila p { margin: 0 0 12px; color: var(--muted); font-size: 0.85rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 540px; }
+th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.mono { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+tr.live td { background: var(--brand-soft); }
+.tag { font-size: 0.7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+.canal-tag { font-family: var(--font-mono); font-size: 0.72rem; padding: 2px 6px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
+
+.note { font-size: 0.82rem; color: var(--muted); max-width: 82ch; margin: 0; }
+
+@media (max-width: 899px) {
+  .tabs { display: flex; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid[data-view="chat"] .panel { display: none; }
+  .grid[data-view="panel"] .phone { display: none; }
+  .phone { height: 72vh; min-height: 480px; }
+}
+@media (max-width: 560px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .meters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .meter b { font-size: 1rem; }
+  .card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Demonstração interativa · dados fictícios · RMS / Bahia</div>
+      <h1 id="titulo">Atendimento 24h no WhatsApp para Clínicas Odontológicas</h1>
+      <p>Responda como se fosse o paciente (ou clique em simular). O painel da recepção ao lado se preenche sozinho — mesmo às 21h ou no fim de semana.</p>
+      <div class="modos" role="group" aria-label="Tipo de clínica">
+        <button type="button" id="modo-odonto" aria-pressed="true">Clínica Odontológica</button>
+        <button type="button" id="modo-estetica" aria-pressed="false">Estética e Harmonização</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btn-auto" type="button">Simular conversa completa</button>
+      <button class="btn" id="btn-reset" type="button">Recomeçar</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Alternar visão">
+    <button role="tab" id="tab-chat" aria-selected="true" type="button">Conversa do paciente</button>
+    <button role="tab" id="tab-panel" aria-selected="false" type="button">Painel da clínica<span class="dot" id="tab-dot" hidden></span></button>
+  </div>
+
+  <main class="grid" id="grid" data-view="chat">
+    <section class="phone" aria-label="Conversa do paciente">
+      <div class="phone-head">
+        <div class="avatar" id="avatar-txt" aria-hidden="true">CO</div>
+        <div><b id="nome-clinica">Clínica Modelo Odonto · Salvador</b><small>atendimento 24h · online (21:14 · fora do expediente)</small></div>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="composer">
+        <div class="quick" id="quick"></div>
+        <form class="entry" id="entry" autocomplete="off">
+          <input id="campo" type="text" placeholder="Escolha uma opção acima" disabled aria-label="Mensagem">
+          <button id="enviar" type="submit" disabled aria-label="Enviar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Painel da recepção e gestão">
+      <article class="card">
+        <div class="case-head">
+          <div>
+            <div class="num" id="p-num">Lead nº 2026-0412 · Origem: Anúncio Instagram (21:14)</div>
+            <h2 id="p-titulo">Novo contato pelo WhatsApp</h2>
+          </div>
+          <div class="pills">
+            <span class="pill st-andamento" id="p-status">Em atendimento</span>
+            <span class="pill none" id="p-prio">Prioridade —</span>
+          </div>
+        </div>
+
+        <div class="meters">
+          <div class="meter"><span>Tempo da triagem</span><b id="m-tempo">0:00</b></div>
+          <div class="meter"><span>Exames / Fotos</span><b id="m-docs">0 de 0</b></div>
+          <div class="meter"><span>Tempo da recepção</span><b>0 min</b></div>
+        </div>
+
+        <div class="cols">
+          <div class="sec">
+            <h3>Dados do paciente</h3>
+            <dl class="kv" id="p-dados"></dl>
+          </div>
+          <div class="sec">
+            <h3>Qualificação clínica</h3>
+            <dl class="kv" id="p-resp"></dl>
+            <p class="empty" id="p-resp-empty">Aparece conforme o paciente responde.</p>
+          </div>
+          <div class="sec">
+            <h3>Sinais comerciais e de atenção</h3>
+            <ul class="sinais" id="p-sinais"></ul>
+            <p class="empty" id="p-sinais-empty">Nenhum sinal ainda.</p>
+          </div>
+          <div class="sec">
+            <h3>Itens / Exames</h3>
+            <ul class="docs" id="p-docs"></ul>
+            <p class="empty" id="p-docs-empty">Definido pelo procedimento escolhido.</p>
+          </div>
+          <div class="sec full">
+            <h3>Resumo pronto para a recepção agendar</h3>
+            <p class="resumo" id="p-resumo">O resumo aparece assim que a triagem terminar.</p>
+            <div class="resumo-actions">
+              <button class="btn" id="btn-copy" type="button" disabled>Copiar resumo</button>
+              <span id="copy-msg" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="sec full">
+            <h3>Próximo passo sugerido</h3>
+            <div class="next" id="p-next"><span class="empty">Aguardando o fim da qualificação.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="voz-banner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div><strong>Upgrade opcional — Atendimento por Voz/Telefone com IA:</strong> cobre ligações quando a recepção está ocupada no balcão e confirma consultas por telefone/WhatsApp 24h antes para reduzir faltas (no-show).</div>
+      </div>
+
+      <article class="card fila">
+        <h2>Fila de hoje (WhatsApp + Telefone)</h2>
+        <p>O paciente desta conversa aparece no topo. As outras linhas são exemplos do movimento do dia.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lead</th><th>Paciente</th><th>Procedimento</th><th>Canal</th><th>Prioridade</th><th>Situação</th></tr></thead>
+            <tbody id="fila"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <p class="note">O assistente nunca dá diagnóstico clínico nem informa valores vedados pelas normas do CFO/CFM: ele acolhe, qualifica, lê fotos de exames e organiza a pré-reserva para a recepção confirmar. Na versão real, entende texto livre, fotos/PDFs e áudio.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const NIVEL = { alta: 3, media: 2, baixa: 1 };
+  const NOME_NIVEL = { alta: "Alta", media: "Média", baixa: "Baixa" };
+
+  const ROTEIRO_ODONTO = [
+    "Quero agendar avaliação",
+    "Roberto Almeida",
+    "Implante dentário / Protocolo",
+    "Perdi mais de um dente (ou uso prótese)",
+    "Qual o valor do implante?",
+    "Entendi, quero agendar sim",
+    "Sim, tenho radiografia",
+    "Enviar foto da panorâmica",
+    "Particular",
+    "Pituba · Manhã (08h–12h)"
+  ];
+
+  const ROTEIRO_ESTETICA = [
+    "Quero agendar avaliação",
+    "Camila Santana",
+    "Harmonização facial / Full Face",
+    "Primeira vez fazendo",
+    "Qual o valor do procedimento?",
+    "Entendi, quero agendar sim",
+    "Caminho das Árvores · Tarde (14h–18h)"
+  ];
+
+  const FILA_ODONTO = [
+    ["2026-0411", "Fernanda S.", "Alinhador invisível", "WhatsApp", "alta", "Pronto para agendar"],
+    ["2026-0410", "Antônio C.", "Protocolo dentário", "Voz IA (tel.)", "alta", "Retorno confirmado"],
+    ["2026-0409", "Juliana M.", "Clareamento dental", "WhatsApp", "media", "Confirmado (amanhã 10h)"]
+  ];
+
+  const FILA_ESTETICA = [
+    ["2026-0411", "Patrícia B.", "Bioestimulador", "WhatsApp", "alta", "Pronto para agendar"],
+    ["2026-0410", "Renata V.", "Toxina botulínica", "Voz IA (tel.)", "media", "Confirmado (amanhã 15h)"],
+    ["2026-0409", "Larissa P.", "Preenchimento labial", "WhatsApp", "media", "Aguardando recepção"]
+  ];
+
+  const MODOS = {
+    odonto: {
+      titulo: "Atendimento 24h no WhatsApp para Clínicas Odontológicas",
+      clinica: "Clínica Modelo Odonto · Salvador",
+      avatar: "CO",
+      roteiro: ROTEIRO_ODONTO,
+      fila: FILA_ODONTO,
+      unidades: ["Pituba · Manhã (08h–12h)", "Pituba · Tarde (14h–18h)", "Lauro de Freitas · Manhã", "Sábado de manhã"]
+    },
+    estetica: {
+      titulo: "Atendimento 24h no WhatsApp para Estética e Harmonização",
+      clinica: "Clínica Modelo Estética · Salvador",
+      avatar: "CE",
+      roteiro: ROTEIRO_ESTETICA,
+      fila: FILA_ESTETICA,
+      unidades: ["Caminho das Árvores · Manhã", "Caminho das Árvores · Tarde (14h–18h)", "Pituba · Fim de tarde", "Sábado de manhã"]
+    }
+  };
+
+  let modo = location.hash === "#estetica" ? "estetica" : "odonto";
+
+  const $ = (s) => document.querySelector(s);
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hora = () => "21:" + String(14 + Math.min(9, Math.floor((Date.now() - (caso?.inicio || Date.now())) / 15000))).padStart(2, "0");
+
+  class Cancelado extends Error {}
+  let run = 0;
+  let roteiro = null;
+  let caso;
+  let relogio = null;
+
+  function novoCaso() {
+    return {
+      nome: "", procedimento: "", modalidade: "", turno: "", responsavel: "",
+      respostas: [], sinais: [], docs: [], status: "andamento", inicio: Date.now(), fim: null, motivoHumano: ""
+    };
+  }
+
+  function confere(id) { if (id !== run) throw new Cancelado(); }
+
+  function addMsg(lado, html) {
+    const box = $("#msgs");
+    const el = document.createElement("div");
+    el.className = "msg " + lado;
+    el.innerHTML = html + '<span class="t">' + hora() + "</span>";
+    box.appendChild(el);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function bot(id, html) {
+    confere(id);
+    const box = $("#msgs");
+    const t = document.createElement("div");
+    t.className = "typing";
+    t.innerHTML = "<i></i><i></i><i></i>";
+    box.appendChild(t);
+    box.scrollTop = box.scrollHeight;
+    await espera(reduz ? 120 : Math.min(1250, 380 + html.replace(/<[^>]+>/g, "").length * 6.5));
+    t.remove();
+    confere(id);
+    addMsg("in", html);
+  }
+
+  function desligaEntrada() {
+    $("#quick").innerHTML = "";
+    const campo = $("#campo");
+    campo.value = ""; campo.disabled = true; campo.placeholder = "Escolha uma opção acima";
+    $("#enviar").disabled = true;
+    $("#entry").onsubmit = (e) => e.preventDefault();
+  }
+
+  function proximoRoteiro(id, aplicar) {
+    if (!roteiro) return;
+    if (!roteiro.length) { roteiro = null; return; }
+    const v = roteiro.shift();
+    setTimeout(() => { if (id === run) aplicar(v); }, reduz ? 260 : 820);
+  }
+
+  function escolher(id, opcoes) {
+    return new Promise((resolve) => {
+      desligaEntrada();
+      let feito = false;
+      const fim = (o) => {
+        if (feito || id !== run) return;
+        feito = true; desligaEntrada(); addMsg("out", esc(o)); resolve(o);
+      };
+      opcoes.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = o; b.onclick = () => fim(o);
+        $("#quick").appendChild(b);
+      });
+      proximoRoteiro(id, (v) => fim(opcoes.includes(v) ? v : opcoes[0]));
+    });
+  }
+
+  function digitar(id, placeholder) {
+    return new Promise((resolve) => {
+      desligaEntrada();
+      const campo = $("#campo");
+      campo.disabled = false; campo.placeholder = placeholder;
+      $("#enviar").disabled = false;
+      if (!roteiro) campo.focus({ preventScroll: true });
+      let feito = false;
+      const fim = (bruto) => {
+        if (feito || id !== run) return;
+        const v = String(bruto).trim();
+        if (!v) return;
+        feito = true; desligaEntrada(); addMsg("out", esc(v)); resolve(v);
+      };
+      $("#entry").onsubmit = (e) => { e.preventDefault(); fim(campo.value); };
+      proximoRoteiro(id, fim);
+    });
+  }
+
+  async function pergunta(id, texto, opcoes, rotulo) {
+    await bot(id, texto);
+    const r = await escolher(id, opcoes);
+    if (rotulo) registra(rotulo, r);
+    return r;
+  }
+
+  async function perguntaTexto(id, texto, placeholder, rotulo) {
+    await bot(id, texto);
+    const r = await digitar(id, placeholder);
+    if (rotulo) registra(rotulo, r);
+    return r;
+  }
+
+  function registra(rotulo, valor) { caso.respostas.push([rotulo, valor]); render(); }
+  function sinal(texto, nivel) { caso.sinais.push({ texto, nivel }); render(); }
+  function pedeDocs(lista) {
+    lista.forEach((nome) => { if (!caso.docs.some((d) => d.nome === nome)) caso.docs.push({ nome, ok: false }); });
+    render();
+  }
+  function prioridade() {
+    return caso.sinais.reduce((max, s) => (!max || NIVEL[s.nivel] > NIVEL[max] ? s.nivel : max), null);
+  }
+
+  async function fluxoOdonto(id, primeiro) {
+    const proc = await pergunta(id, `Prazer, ${primeiro}! Qual tratamento você está buscando hoje?`,
+      ["Implante dentário / Protocolo", "Ortodontia / Alinhadores", "Lentes / Clareamento", "Dor ou urgência"], "Tratamento");
+    caso.procedimento = proc;
+    caso.responsavel = proc.startsWith("Implante") ? "CRC Implantodontia" : proc.startsWith("Dor") ? "Recepção (Urgência)" : "CRC Avaliação";
+    render();
+
+    if (proc.startsWith("Dor")) {
+      sinal("Urgência odontológica informada: priorizar encaixe no primeiro horário da manhã.", "alta");
+      const local = await pergunta(id, "Sinto muito pelo incômodo! Você está com dor forte ou inchaço agora?", ["Dor forte / inchaço", "Dor leve ou dente quebrado"], "Sintoma");
+      if (local.startsWith("Dor forte")) sinal("Quadro agudo (dor forte/inchaço): acionar recepção às 08h00 em ponto.", "alta");
+    } else if (proc.startsWith("Implante")) {
+      const qtd = await pergunta(id, "Para o especialista se preparar: você precisa repor um dente ou mais de um?",
+        ["Apenas 1 dente", "Perdi mais de um dente (ou uso prótese)", "Quero trocar prótese por dentes fixos"], "Caso relatado");
+      if (qtd.includes("mais de um") || qtd.includes("fixos")) {
+        sinal("Lead de alto ticket (múltiplos implantes / protocolo): prioridade máxima para agendamento.", "alta");
+      } else {
+        sinal("Implante unitário: excelente fit para avaliação particular.", "media");
+      }
+      pedeDocs(["Radiografia panorâmica ou tomografia (se já tiver)", "Documento com foto no dia da avaliação"]);
+    } else {
+      await pergunta(id, "Você já fez avaliação recentemente ou seria sua primeira consulta com a gente?",
+        ["Primeira avaliação", "Já tenho orçamento / quero segunda opinião"], "Histórico");
+      sinal(`Interesse em ${proc.toLowerCase()}: lead qualificado vindo fora do horário comercial.`, "media");
+      pedeDocs(["Foto do sorriso ou exame anterior (opcional)"]);
+    }
+
+    const duvida = await pergunta(id, "Antes de ver os horários disponíveis, você tem alguma dúvida inicial?",
+      ["Qual o valor do implante?", "Quero ver horários logo"], null);
+    if (duvida.startsWith("Qual o valor")) {
+      registra("Perguntou preço", "Sim (tratado dentro da regra do CFO)");
+      await bot(id, "Ótima pergunta! Como cada caso depende da estrutura óssea e do tipo de material — e pelas normas do Conselho de Odontologia — o valor exato é passado na <b>avaliação presencial com o especialista</b>. Já parcelamos o tratamento em até 12x.");
+      const cont = await pergunta(id, "Posso já deixar sua avaliação pré-agendada para você receber o plano completo?",
+        ["Entendi, quero agendar sim", "Vou pensar e chamo depois"]);
+      if (cont !== "Entendi, quero agendar sim") {
+        sinal("Lead sensível a preço: agendar follow-up automático em 48h.", "baixa");
+        await bot(id, "Sem problema! Se mudar de ideia, é só responder aqui a qualquer hora. Até logo!");
+        caso.status = "pronto"; caso.fim = Date.now(); render();
+        return;
+      }
+    }
+
+    if (proc.startsWith("Implante")) {
+      const temExame = await pergunta(id, "Você já tem alguma radiografia panorâmica recente? Se quiser, pode mandar a foto agora para adiantar a avaliação.",
+        ["Sim, tenho radiografia", "Não tenho ainda"], "Exame prévio");
+      if (temExame.startsWith("Sim")) {
+        const envio = await pergunta(id, "Quer enviar a foto agora?", ["Enviar foto da panorâmica", "Levo no dia"]);
+        if (envio === "Enviar foto da panorâmica") {
+          addMsg("out", '<span class="anexo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4 4 3 3-2 4 3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>panoramica_roberto.jpg</span>');
+          if (caso.docs[0]) caso.docs[0].ok = true;
+          sinal("Radiografia recebida e anexada ao prontuário antes da consulta (reduz 1 etapa presencial).", "alta");
+          render();
+          await bot(id, "Recebi a imagem da panorâmica! Já anexei na sua ficha para o implantodontista olhar antes da avaliação.");
+        }
+      }
+    }
+
+    const pag = await pergunta(id, "Seu atendimento será particular ou você busca por convênio?",
+      ["Particular", "Convênio odontológico"], "Modalidade");
+    caso.modalidade = pag;
+    if (pag === "Convênio odontológico") {
+      sinal("Perguntou por convênio: confirmar na recepção cobertura ou oferta particular parcelada.", "media");
+      await bot(id, "Anotado! Para implantes e estética trabalhamos no formato particular com parcelamento facilitado, e a nossa recepção confirma tudo certinho com você.");
+    } else {
+      sinal("Atendimento particular confirmado (aderência total ao perfil da clínica).", "alta");
+    }
+    render();
+
+    const turno = await pergunta(id, "Qual unidade e período ficam melhores para sua avaliação?", MODOS.odonto.unidades, "Preferência de agenda");
+    caso.turno = turno;
+    render();
+
+    await bot(id, `Perfeito, ${primeiro}! Já deixei sua pré-reserva registrada para <b>${esc(turno)}</b>. Assim que a clínica abrir às 08h00, nossa equipe confirma o horário exato e envia um lembrete automático 24h antes. Até breve!`);
+    caso.status = "pronto"; caso.fim = Date.now(); render();
+  }
+
+  async function fluxoEstetica(id, primeiro) {
+    const proc = await pergunta(id, `Prazer, ${primeiro}! Qual procedimento você gostaria de avaliar?`,
+      ["Harmonização facial / Full Face", "Toxina botulínica (Botox)", "Bioestimulador de colágeno", "Preenchimento labial"], "Procedimento");
+    caso.procedimento = proc;
+    caso.responsavel = "CRC Estética / Avaliação";
+    caso.modalidade = "Particular";
+    render();
+
+    const exp = await pergunta(id, "Você já fez esse procedimento antes ou seria a primeira vez?",
+      ["Primeira vez fazendo", "Já fiz antes e quero retocar / manter"], "Experiência");
+    if (proc.includes("Full Face") || proc.includes("Bioestimulador")) {
+      sinal("Procedimento de ticket alto (Full Face / Bioestimulador): prioridade alta na agenda.", "alta");
+    } else {
+      sinal(`Interesse qualificado em ${proc.toLowerCase()} (contato fora do expediente).`, "media");
+    }
+    if (exp.startsWith("Primeira")) {
+      sinal("Primeira experiência: valorizar acolhimento natural e tirar receio na avaliação.", "media");
+    }
+    pedeDocs(["Ficha de anamnese digital (enviada após confirmação)"]);
+
+    const duvida = await pergunta(id, "Tem alguma dúvida antes de vermos o melhor horário?",
+      ["Qual o valor do procedimento?", "Quero ver horários logo"], null);
+    if (duvida.startsWith("Qual o valor")) {
+      registra("Perguntou preço", "Sim (tratado dentro da regra do CFM/CFO)");
+      await bot(id, "O investimento exato depende da quantidade de produto e do protocolo ideal para o seu rosto — por isso montamos o plano personalizado na <b>avaliação com a especialista</b> (e parcelamos em até 10x).");
+      const cont = await pergunta(id, "Vamos reservar um horário para sua avaliação?", ["Entendi, quero agendar sim", "Vou pensar"]);
+      if (cont !== "Entendi, quero agendar sim") {
+        sinal("Lead em fase de pesquisa: programar retorno amigável em 48h.", "baixa");
+        await bot(id, "Sem problema! Quando quiser conversar, estou por aqui 24h.");
+        caso.status = "pronto"; caso.fim = Date.now(); render();
+        return;
+      }
+    }
+
+    const turno = await pergunta(id, "Qual unidade e turno ficam melhores para você?", MODOS.estetica.unidades, "Preferência de agenda");
+    caso.turno = turno;
+    render();
+
+    await bot(id, `Perfeito, ${primeiro}! Pré-reserva anotada para <b>${esc(turno)}</b>. Logo cedo nossa recepção confirma o horário certinho e enviamos o lembrete automático na véspera.`);
+    caso.status = "pronto"; caso.fim = Date.now(); render();
+  }
+
+  async function fluxo(id) {
+    await bot(id, `Olá! Bem-vindo(a) à <b>${MODOS[modo].clinica}</b>. Nossa recepção presencial encerrou às 18h, mas eu já adianto seu atendimento agora mesmo.`);
+    const inicio = await pergunta(id, "Como posso te ajudar hoje?",
+      ["Quero agendar avaliação", "Remarcar consulta existente", "Falar com uma pessoa amanhã"]);
+    if (inicio !== "Quero agendar avaliação") {
+      caso.motivoHumano = inicio === "Remarcar consulta existente" ? "Paciente solicitou remarcação de consulta já agendada." : "Paciente preferiu aguardar contato humano em horário comercial.";
+      await bot(id, "Combinado! Já deixei seu recado no topo da fila para nossa recepção te responder logo às 08h00.");
+      caso.status = "humano"; caso.fim = Date.now(); render();
+      return;
+    }
+
+    const nome = await perguntaTexto(id, "Ótimo! Como posso te chamar?", "Seu nome");
+    caso.nome = nome; render();
+    const primeiro = esc(String(nome).split(" ")[0]);
+
+    if (modo === "odonto") await fluxoOdonto(id, primeiro);
+    else await fluxoEstetica(id, primeiro);
+  }
+
+  const STATUS = {
+    andamento: ["Em atendimento", "st-andamento"],
+    pronto: ["Pronto para agendar", "st-pronto"],
+    humano: ["Aguardando recepção", "st-humano"]
+  };
+
+  function kv(pares) {
+    return pares.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("");
+  }
+
+  function resumo() {
+    const p = prioridade();
+    const partes = [];
+    partes.push(`${caso.nome} · ${caso.procedimento || "Avaliação"}${caso.modalidade ? " (" + caso.modalidade + ")" : ""}.`);
+    if (caso.turno) partes.push(`Preferência de agenda: ${caso.turno}.`);
+    const extras = caso.respostas.filter(([k]) => !["Tratamento", "Procedimento", "Modalidade", "Preferência de agenda"].includes(k)).slice(0, 4);
+    if (extras.length) partes.push(extras.map(([k, v]) => `${k}: ${v}`).join("; ") + ".");
+    const ok = caso.docs.filter((d) => d.ok).length;
+    if (ok) partes.push(`Exame/arquivo anexado (${ok} de ${caso.docs.length}).`);
+    if (p) partes.push(`Prioridade ${NOME_NIVEL[p].toLowerCase()}.`);
+    return partes.join(" ");
+  }
+
+  function render() {
+    const [stTxt, stCls] = STATUS[caso.status];
+    $("#p-status").textContent = stTxt;
+    $("#p-status").className = "pill " + stCls;
+    const p = prioridade();
+    $("#p-prio").textContent = p ? "Prioridade " + NOME_NIVEL[p].toLowerCase() : "Prioridade —";
+    $("#p-prio").className = "pill " + (p || "none");
+    $("#p-titulo").textContent = caso.nome ? caso.nome + (caso.procedimento ? " · " + caso.procedimento : "") : "Novo contato pelo WhatsApp";
+
+    $("#p-dados").innerHTML = kv([
+      ["Paciente", caso.nome || "—"],
+      ["Procedimento", caso.procedimento || "—"],
+      ["Modalidade", caso.modalidade || "—"],
+      ["Agenda desejada", caso.turno || "—"],
+      ["Encaminhar para", caso.responsavel || "—"],
+      ["Canal", "WhatsApp · (71) 9xxxx-0412"]
+    ]);
+
+    $("#p-resp").innerHTML = kv(caso.respostas);
+    $("#p-resp-empty").hidden = caso.respostas.length > 0;
+
+    const sinais = [...caso.sinais].sort((a, b) => NIVEL[b.nivel] - NIVEL[a.nivel]);
+    if (caso.status === "humano" && caso.motivoHumano) sinais.unshift({ texto: caso.motivoHumano, nivel: "media" });
+    $("#p-sinais").innerHTML = sinais.map((s) => `<li><span class="pill ${s.nivel}">${NOME_NIVEL[s.nivel]}</span><span>${esc(s.texto)}</span></li>`).join("");
+    $("#p-sinais-empty").hidden = sinais.length > 0;
+
+    const check = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none"/></svg>';
+    $("#p-docs").innerHTML = caso.docs.map((d) => `<li class="${d.ok ? "" : "pend"}"><span class="chk ${d.ok ? "ok" : ""}">${d.ok ? check : ""}</span><span>${esc(d.nome)}${d.ok ? " (recebido)" : " (opcional/pendente)"}</span></li>`).join("");
+    $("#p-docs-empty").hidden = caso.docs.length > 0;
+    $("#m-docs").textContent = caso.docs.filter((d) => d.ok).length + " de " + caso.docs.length;
+
+    const terminou = caso.status !== "andamento";
+    if (caso.status === "pronto") {
+      $("#p-resumo").textContent = resumo();
+      $("#p-next").innerHTML = `<span class="pill ${p || "ok"}">Confirmar às 08h00</span><span>Lead salvo fora do horário comercial. Enviar confirmação do horário e ativar lembrete automático 24h antes (WhatsApp ou Voz).</span>`;
+    } else if (caso.status === "humano") {
+      $("#p-resumo").textContent = `${caso.nome || "Contato"}: ${caso.motivoHumano}`;
+      $("#p-next").innerHTML = '<span class="pill media">Responder no WhatsApp</span><span>A recepção assume a conversa diretamente pelo painel.</span>';
+    } else {
+      $("#p-resumo").textContent = "O resumo aparece assim que a triagem terminar.";
+      $("#p-next").innerHTML = '<span class="empty">Aguardando o fim da qualificação.</span>';
+    }
+    $("#btn-copy").disabled = !terminou;
+
+    const linhas = [
+      ["2026-0412", caso.nome || "Em atendimento", caso.procedimento || "A definir", "WhatsApp", p, stTxt, true],
+      ...MODOS[modo].fila.map((r) => [...r, false])
+    ];
+    $("#fila").innerHTML = linhas.map(([num, cli, proc, canal, pr, st, live]) =>
+      `<tr class="${live ? "live" : ""}">
+        <td class="mono">${num}</td>
+        <td>${esc(cli)}${live ? '<span class="tag">agora</span>' : ""}</td>
+        <td>${esc(proc)}</td>
+        <td><span class="canal-tag">${esc(canal)}</span></td>
+        <td><span class="pill ${pr || "none"}">${pr ? NOME_NIVEL[pr] : "—"}</span></td>
+        <td>${esc(st)}</td>
+      </tr>`
+    ).join("");
+
+    if ($("#grid").dataset.view === "chat" && (caso.respostas.length || terminou)) $("#tab-dot").hidden = false;
+  }
+
+  function atualizaRelogio() {
+    const s = Math.floor(((caso.fim || Date.now()) - caso.inicio) / 1000);
+    $("#m-tempo").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function iniciar(auto) {
+    run++;
+    const id = run;
+    roteiro = auto ? [...MODOS[modo].roteiro] : null;
+    caso = novoCaso();
+    $("#msgs").innerHTML = '<div class="day">Hoje · 21:14 (fora do horário da recepção)</div>';
+    $("#copy-msg").textContent = "";
+    $("#tab-dot").hidden = true;
+    render();
+    clearInterval(relogio);
+    atualizaRelogio();
+    relogio = setInterval(atualizaRelogio, 1000);
+    fluxo(id).catch((e) => { if (!(e instanceof Cancelado)) console.error(e); });
+  }
+
+  function aplicarModo(novo) {
+    modo = novo;
+    $("#modo-odonto").setAttribute("aria-pressed", String(modo === "odonto"));
+    $("#modo-estetica").setAttribute("aria-pressed", String(modo === "estetica"));
+    $("#titulo").textContent = MODOS[modo].titulo;
+    $("#nome-clinica").textContent = MODOS[modo].clinica;
+    $("#avatar-txt").textContent = MODOS[modo].avatar;
+    iniciar(false);
+  }
+
+  $("#modo-odonto").onclick = () => aplicarModo("odonto");
+  $("#modo-estetica").onclick = () => aplicarModo("estetica");
+  $("#btn-auto").onclick = () => iniciar(true);
+  $("#btn-reset").onclick = () => iniciar(false);
+
+  $("#btn-copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("#p-resumo").textContent);
+      $("#copy-msg").textContent = "Copiado!";
+    } catch {
+      $("#copy-msg").textContent = "Selecione e copie o texto acima.";
+    }
+    setTimeout(() => { $("#copy-msg").textContent = ""; }, 2500);
+  };
+
+  function abreAba(v) {
+    $("#grid").dataset.view = v;
+    $("#tab-chat").setAttribute("aria-selected", String(v === "chat"));
+    $("#tab-panel").setAttribute("aria-selected", String(v === "panel"));
+    if (v === "panel") $("#tab-dot").hidden = true;
+  }
+  $("#tab-chat").onclick = () => abreAba("chat");
+  $("#tab-panel").onclick = () => abreAba("panel");
+
+  aplicarModo(modo);
+})();
+</script>
+</body>
+</html>

@@ -1,11 +1,15 @@
-# Objeções comuns e respostas
+# Guia de objeções (Odonto/Estética, Energia Solar, Advocacia e Voz)
 
-| Objeção | Resposta |
-|---|---|
-| "IA inventa jurisprudência." | "Inventa se você deixar. A nossa só cita o que o escritório aprovou e marca tudo para conferência. O advogado revisa sempre." |
-| "Já uso o ChatGPT de graça." | "Ótimo, você já viu o potencial. A diferença é que aqui a IA usa os seus modelos, as suas teses e entrega no seu padrão em Word, sem copiar e colar — e com controle de sigilo." |
-| "E o sigilo dos meus clientes?" | Explique o que está em [`05-compliance/lgpd-e-seguranca.md`](../05-compliance/lgpd-e-seguranca.md): onde os dados ficam, quem acessa, que não são usados para treinar modelos. |
-| "A OAB permite?" | "A OAB tem recomendações para uso de IA: supervisão humana, sigilo, transparência. A solução foi desenhada seguindo isso." |
-| "Está caro." | Volte à conta de ROI com os números dele. Se ainda assim travar, ofereça o piloto de 30 dias. |
-| "Não tenho tempo para implantar." | "Precisamos de ~3 horas suas no total. O resto é comigo." |
-| "Vou pensar." | "Claro. O que precisaria ser verdade para fazer sentido?" — e marque data para retorno. |
+> Regra: nunca discuta. Valide a preocupação em 1 frase e traga para um dado concreto ou para o baixo risco do piloto de 30 dias.
+
+| Objeção | O que está por trás | Resposta direta |
+|---|---|---|
+| **"Já temos recepcionista / secretária / comercial."** | Medo de parecer demissão ou gasto dobrado | "Ótimo, ela continua sendo essencial — é quem fecha e acolhe o cliente. O assistente tira dela o trabalho repetitivo de responder 'qual o valor?' e cobrar documento/conta de luz, além de cobrir noite, almoço e fim de semana sem você precisar contratar mais uma pessoa." |
+| **"Meus clientes odeiam robô / atendimento frio."** | Trauma de chatbot burro de "digite 1, 2, 3" | "Concordo 100%, eu também odeio menu de botão. O nosso não usa botões: conversa em linguagem natural, entende foto/PDF e passa para uma pessoa da equipe na hora que precisar. Por isso fazemos um piloto de 30 dias — se o cliente achar frio, você não renova." |
+| **"E se a IA falar besteira ou violar regra da OAB / CFO / CFM?"** | Medo de risco jurídico ou de imagem | "A gente trava regras rígidas no sistema: ele nunca dá diagnóstico, nunca diz se tem direito, nunca promete resultado nem divulga preço proibido pelo conselho. Ele só qualifica, coleta dados/documentos e passa para o profissional. Além disso, vocês acompanham todas as conversas pelo painel." |
+| **"Já temos um chatbot / sistema da clínica."** | Já gastam com algo básico e acham que resolve | "Legal! Ele hoje consegue ler a foto de uma conta de luz / pedido médico / documento, responder dúvidas soltas fora do fluxo e entregar uma ficha priorizada pro vendedor, ou só manda menu fixo e lembrete? Posso te mostrar a diferença em 15 minutos." |
+| **"Está caro / não tenho orçamento agora."** | Ainda não enxergou o retorno financeiro | "Entendo. Pensa só num número: quanto vale 1 cliente fechado aí (1 implante / 1 sistema solar / 1 causa)? Se o piloto de R\$ 1.200 recuperar **um único** lead que hoje esfria à noite ou no fim de semana, ele já se pagou com folga — e custa menos da metade de uma contratação." |
+| **"Preciso falar com meu sócio."** | Falta de autonomia ou adiamento educado | "Faz total sentido. Quer que eu grave um vídeo de 2 minutos mostrando exatamente o fluxo de vocês para você encaminhar para ele, ou marcamos 15 minutos rápidos com vocês dois na quinta?" |
+| **"E a ligação por voz com IA, não parece voz robótica?"** | Ceticismo com URA antiga de banco | "Hoje as vozes em português são muito naturais e conversam sem menu numérico — servem muito bem para atender quando a recepção não consegue pegar o telefone ou para confirmar consultas e evitar faltas. Mesmo assim, a gente sempre recomenda começar pelo WhatsApp no piloto de 30 dias e ligar a voz no mês seguinte, com tudo redondo." |
+| **"Tenho medo de bloquearem meu WhatsApp."** | Medo de ferramentas piratas | "A gente trabalha só com a **API oficial da Meta** e sem disparo de spam. O número fica dentro das regras do WhatsApp Business — é justamente o que evita bloqueio." |
+| **"Posso testar de graça primeiro?"** | Quer reduzir risco sem compromisso | "A gente cobra o piloto simbólico de 30 dias (R\$ 1.000–1.500) porque há trabalho real de configurar as regras da sua empresa, acompanhar toda semana e pagar o custo de IA. Quando é de graça, ninguém na equipe usa direito e o teste não vira resultado. Se não gerar retorno no mês 1, você simplesmente encerra sem multa." |

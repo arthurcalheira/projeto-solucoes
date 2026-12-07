@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/solar", "destination": "/triagem-energia-solar.html" },
+    { "source": "/odonto", "destination": "/triagem-odontologia.html" },
+    { "source": "/estetica", "destination": "/triagem-odontologia.html" },
+    { "source": "/advocacia", "destination": "/triagem-previdenciaria.html" }
+  ]
+}

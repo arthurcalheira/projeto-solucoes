@@ -1,23 +1,25 @@
 # Status do projeto
 
-> **Leia isto primeiro ao retomar o trabalho.** Atualizado em 28/10/2026, no
-> fim da primeira sessão de trabalho com o Claude. Atualize a cada sessão
+> **Leia isto primeiro ao retomar o trabalho.** Atualizado em 07/12/2026, na
+> retomada da frente comercial e de prospecção na RMS/BA. Atualize a cada sessão
 > (decisões novas, o que mudou, próximos passos).
 
 ## Onde estamos, em uma frase
 
-O produto está definido, a prospecção feita e o agente **pronto no código
-para um piloto**. Ainda **não foi testado com a API do Claude nem com o
-WhatsApp de verdade**, e **nenhum escritório foi contatado**.
+O código do agente de WhatsApp está pronto (33 testes passando) e a **frente
+comercial e de prospecção foi refeita do zero** com foco na **Região
+Metropolitana de Salvador (RMS/BA)**, testando **3 nichos de alto ticket** em
+um Sprint de 14 dias via WhatsApp 1 a 1. Ainda não foi testado com a API do
+Claude nem com clientes reais.
 
 ## Decisões tomadas
 
 | Decisão | Escolha | Onde está |
 |---|---|---|
-| Nicho | Escritórios de **advocacia previdenciária**, de pequeno e médio porte | [`00-estrategia/posicionamento.md`](00-estrategia/posicionamento.md) |
-| Produto de entrada | **PREV01: atendimento e triagem no WhatsApp**. Depois: PREV02 (CNIS), PREV03 (petição), PREV04 (andamento) | [`02-verticais/advocacia/previdenciario/`](02-verticais/advocacia/previdenciario/) |
-| Preço para testar | Piloto R$ 1.500; implantação R$ 2.500–6.000; mensalidade R$ 800–2.000 | [`previdenciario/README.md`](02-verticais/advocacia/previdenciario/README.md) |
-| Nome da empresa | Sugestão **Antessala** (2ª: Arrimo, 3ª: Triali). **Não verificado** no INPI nem no Registro.br. A marca "Vitrinista" (domínio do e-mail) ficou em aberto | [`00-estrategia/marca.md`](00-estrategia/marca.md) |
+| Nichos do Sprint comercial (RMS/BA) | **3 frentes em paralelo** (priorizando quem já paga equipe mensal de atendimento): **1º Clínicas odonto/estética**, **2º Integradoras de energia solar**, **3º Escritórios de advocacia** | [`03-comercial/oferta-e-escada.md`](03-comercial/oferta-e-escada.md) |
+| Região e canal de ataque | **Salvador, Lauro de Freitas, Camaçari e Candeias (RMS/BA)** via **WhatsApp 1 a 1 personalizado** | [`07-prospeccao/playbook-prospeccao-rms.md`](07-prospeccao/playbook-prospeccao-rms.md) |
+| Oferta de entrada + Voz | **Piloto pago de 30 dias (R$ 1.000–1.500)** de atendimento no WhatsApp (texto, fotos/PDFs e áudio) + **upgrade para atendimento telefônico por voz com IA** | [`03-comercial/oferta-e-escada.md`](03-comercial/oferta-e-escada.md) |
+| Marca | Pausada por enquanto (abordagem em primeira pessoa até validar os primeiros pilotos) | [`00-estrategia/marca.md`](00-estrategia/marca.md) |
 | Modelo do agente | **Claude Haiku 5.5, esforço `high`** (~US$ 0,01 por triagem, estimativa). Comparar com o Opus 5.5 nas conversas de teste | [`agente/README.md`](agente/README.md) |
 | Linguagem do agente | Python + FastAPI + SDK `anthropic` | [`agente/`](agente/) |
 | Assinatura do Claude para os sócios | **Plano Team, 2 assentos Standard**. Nunca compartilhar uma conta (proibido pelos termos) | [`00-estrategia/ferramentas-e-workflow.md`](00-estrategia/ferramentas-e-workflow.md) |
@@ -27,13 +29,12 @@ WhatsApp de verdade**, e **nenhum escritório foi contatado**.
 
 | Área | Situação | Arquivos |
 |---|---|---|
-| Estratégia, catálogo, plano de 90 dias | Pronto | `00-estrategia/`, `01-catalogo/` |
-| Guia de triagem por benefício | Pronto, **falta revisão de um advogado previdenciário** | `02-verticais/advocacia/previdenciario/triagem-por-beneficio.md` |
-| Dados de mercado (negativas do INSS +70% no 1º sem./2026) | Pronto, com fontes | `07-prospeccao/mercado.md` |
-| Lista de 68 escritórios priorizados (12 na prioridade A) | Pronta. Contatos e números **conferidos só nos sites** | `07-prospeccao/lista-prioritaria.md`, `prospects.csv` |
-| Mensagens de abordagem (12 escritórios A + DFQS de Salvador) | Prontas; **nenhuma enviada** | `07-prospeccao/mensagens-abordagem.md`, `abordagens/` |
-| Concorrentes | Mapeados | `07-prospeccao/concorrentes.md` |
-| Demo clicável (modo previdenciário e modo com várias áreas) | Publicada. **Privada: liberar no menu Share antes de mandar** | link abaixo; arquivo `demo/triagem-previdenciaria.html` |
+| Estratégia e catálogo base | Pronto (material anterior preservado em `_arquivo/` onde foi substituído) | `00-estrategia/`, `01-catalogo/` |
+| Kit comercial RMS/BA (oferta WhatsApp + Voz, diagnóstico, proposta 1 pág., objeções) | **Novo e pronto** para os 3 nichos | `03-comercial/` |
+| Playbook + 30 prospects reais na RMS/BA + scripts WhatsApp 1 a 1 + CRM | **Novo e pronto** (Onda 1 Top 12 + Onda 2 com 18 alvos; nenhuma mensagem enviada ainda) | `07-prospeccao/` |
+| Material anterior de prospecção nacional (68 escritórios previdenciários) | Arquivado (disponível para consulta) | `03-comercial/_arquivo/`, `07-prospeccao/_arquivo/` |
+| Guia de triagem previdenciária | Pronto, **falta revisão de um advogado previdenciário** | `02-verticais/advocacia/previdenciario/triagem-por-beneficio.md` |
+| Demos clicáveis (Advocacia, Odonto/Estética e Energia Solar) | **Todas as 3 prontas** (com simulação completa + painel em tempo real) | `demo/triagem-previdenciaria.html`, `demo/triagem-odontologia.html`, `demo/triagem-energia-solar.html` |
 | Agente (WhatsApp + Claude + painel + avisos por e-mail + documentos) | Pronto no código, 33 testes passando **sem chamar a API** | `agente/` |
 | Conversas de teste (20 cenários) | Prontas, **nunca rodadas** | `agente/avaliacao/` |
 | Deploy (Docker) | Escrito, **build não testado** | `agente/Dockerfile`, `agente/DEPLOY.md` |
@@ -41,27 +42,28 @@ WhatsApp de verdade**, e **nenhum escritório foi contatado**.
 
 ## Links
 
-- **Demo:** https://claude.ai/artifact/F6cMDPLxtpidu3ykCvDDLj
-  (com `#varias-areas` no fim, abre o modo para escritórios com várias áreas)
-- **Repositório:** https://github.com/arthurcalheira/projeto-solucoes, branch
-  `claude/intelligent-knuth-anwbj7`. **Ainda não foi feito o merge para o
-  `main`** (abrir um PR quando quiserem consolidar).
+- **Portal de demos (público):** https://demos-atendimento-ba.vercel.app
+  - **Energia Solar:** https://demos-atendimento-ba.vercel.app/solar (B2B: `#comercial`)
+  - **Odontologia / Estética:** https://demos-atendimento-ba.vercel.app/odonto (Estética: `#estetica`)
+  - **Advocacia:** https://demos-atendimento-ba.vercel.app/advocacia (Várias áreas: `#varias-areas`)
+- **Repositório:** https://github.com/arthurcalheira/projeto-solucoes
 
 ## Próximos passos
 
-### Vendas (prioridade)
-1. [ ] Verificar o nome (INPI, Registro.br, redes) e criar o WhatsApp Business da empresa
-2. [ ] Liberar a demo no menu Share (ou gravar um vídeo de 2 min)
-3. [ ] Enviar as 12 mensagens da prioridade A e anotar no `prospects.csv` quem respondeu e em quanto tempo
-4. [ ] Reuniões de diagnóstico com quem responder (`03-comercial/roteiro-diagnostico.md`)
-5. [ ] DFQS (Salvador): confirmar o contato no site e decidir entre a versão previdenciária e a de várias áreas da mensagem
+### Vendas e prospecção — RMS/BA (prioridade)
+1. [x] Criar e publicar na Vercel as 3 demos clicáveis (`https://demos-atendimento-ba.vercel.app`)
+2. [ ] Abrir nova conversa com o **Gmail conectado** e disparar/criar os rascunhos de [`07-prospeccao/onda-emails-rms.md`](07-prospeccao/onda-emails-rms.md) (Bloco 1: 9 de Energia Solar hoje; Bloco 2+3: 8 amanhã)
+3. [ ] Configurar `/schedule` na nova conversa para monitorar respostas dos e-mails 2x por dia útil e preparar respostas com o link da demo do nicho
+4. [ ] Enviar as mensagens da **Onda 1 no WhatsApp** ([`07-prospeccao/mensagens-whatsapp.md`](07-prospeccao/mensagens-whatsapp.md)) 24–48h após os e-mails (e para as clínicas que só têm WhatsApp), anotando tempo de resposta no [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
+5. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
+6. [ ] Avançar para a **Onda 2** e ao final do Dia 14 dobrar a aposta no nicho vencedor
 
-### Agente (depende de vocês)
+### Agente e Voz (técnico)
 1. [ ] Criar a chave da API e colocar créditos no Console
-2. [ ] Rodar `python simulador.py` e `python -m avaliacao.rodar` dentro de `agente/` (menos de US$ 1 com o Haiku); mandar o resultado para ajustar o prompt
-3. [ ] Escolher a hospedagem e seguir o `agente/DEPLOY.md` (testar o build do Docker)
-4. [ ] Escolher o serviço de transcrição de áudio
-5. [ ] Quando houver um escritório: WhatsApp na API oficial, verificação na Meta e revisão do guia de triagem (`04-entrega/checklist-piloto-prev01.md`)
+2. [ ] Ligar transcrição de áudio em `transcrever_audio()` (`agente/app/atendimento.py`) para cobrir áudio no WhatsApp já no piloto
+3. [ ] Rodar `python simulador.py` e `python -m avaliacao.rodar` dentro de `agente/`
+4. [ ] Escolher a hospedagem e seguir o `agente/DEPLOY.md` (testar o build do Docker)
+5. [ ] Definir a stack de **atendimento telefônico por voz com IA** (ex.: Retell/Vapi/ElevenLabs + número BR) para ofertar como upgrade após o piloto de WhatsApp
 
 ### Se um escritório fechar
 Prometa o início do piloto para **2 a 3 semanas**. Siga o
@@ -110,3 +112,4 @@ com a chave e, no terminal do VS Code:
 | Data | O que aconteceu |
 |---|---|
 | 27–28/10/2026 | Primeira sessão: estrutura do projeto, escolha do nicho e do produto, demo, pesquisa de mercado, prospecção de 68 escritórios, mensagens de abordagem, sugestão de nome, agente completo no código (painel, avisos, documentos, deploy, conversas de teste), checklist do piloto e rascunho de contrato |
+| 07/12/2026 | Retomada do projeto: reconstrução completa da frente comercial e de prospecção na RMS/BA (3 nichos: Odonto/Estética, Energia Solar e Advocacia), inclusão da escada WhatsApp + Voz/Telefone com Piloto Pago de 30 dias, 30 novos alvos locais com scripts 1 a 1 e arquivamento da versão anterior |
