@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pré-Venda de Energia Solar no WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: conversa do cliente (celular) à esquerda, painel do comercial/engenharia à direita; no celular, abas. */
+:root {
+  --bg: #f3f1ed;
+  --surface: #ffffff;
+  --surface-2: #f9f7f3;
+  --ink: #1e1c18;
+  --muted: #665f54;
+  --line: #e2dcd2;
+  --brand: #b45309;
+  --brand-ink: #ffffff;
+  --brand-soft: #fdecd8;
+  --chat-bg: #ebe6de;
+  --bubble-in: #ffffff;
+  --bubble-out: #fbe4c6;
+  --alta: #b3261e;   --alta-soft: #f9e1df;
+  --media: #9a5b00;  --media-soft: #f9ecd4;
+  --baixa: #2c6742;  --baixa-soft: #ddf0e4;
+  --ok: #256a41;     --ok-soft: #d8efe0;
+  --info: #9a4708;   --info-soft: #fdecd8;
+  --focus: #d97706;
+  --font-body: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151310; --surface: #1e1b17; --surface-2: #26221d; --ink: #f2ede5; --muted: #aba294; --line: #38322a;
+    --brand: #f59e0b; --brand-ink: #1a1204; --brand-soft: #3d2a0d;
+    --chat-bg: #181512; --bubble-in: #27231e; --bubble-out: #442e10;
+    --alta: #f28b82; --alta-soft: #3d1d1a; --media: #f0be67; --media-soft: #382a13; --baixa: #88cc9e; --baixa-soft: #1a3022;
+    --ok: #88cc9e; --ok-soft: #1a3022; --info: #fbbf24; --info-soft: #3d2a0d; --focus: #fbbf24;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 32px;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px; }
+
+/* Cabeçalho */
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.top h1 { font-size: 1.5rem; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.top p { margin: 4px 0 0; color: var(--muted); max-width: 66ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+.modos { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px; margin-top: 12px; }
+.modos button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--muted); }
+.modos button[aria-pressed="true"] { background: var(--brand-soft); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+.btn:hover { border-color: var(--brand); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn.primary:hover { filter: brightness(1.08); }
+
+/* Abas (celular) */
+.tabs { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px; gap: 4px; }
+.tabs button { flex: 1; border: 0; background: transparent; padding: 8px; border-radius: 7px; font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--muted); position: relative; }
+.tabs button[aria-selected="true"] { background: var(--brand-soft); color: var(--ink); }
+.tabs .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--alta); margin-left: 6px; vertical-align: middle; }
+
+.grid { display: grid; grid-template-columns: minmax(320px, 405px) minmax(0, 1fr); gap: 20px; align-items: start; }
+
+/* Celular / conversa */
+.phone { background: var(--chat-bg); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; height: 695px; box-shadow: 0 10px 30px -18px rgba(40, 25, 10, 0.45); }
+.phone-head { background: var(--brand); color: var(--brand-ink); padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--brand-ink); color: var(--brand); display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; flex: none; }
+.phone-head b { display: block; font-size: 0.95rem; line-height: 1.2; }
+.phone-head small { opacity: 0.9; font-size: 0.77rem; }
+.msgs { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; }
+.day { align-self: center; font-size: 0.72rem; background: var(--surface); color: var(--muted); padding: 2px 10px; border-radius: 6px; margin-bottom: 6px; }
+.msg { max-width: 85%; padding: 7px 10px 5px; border-radius: 10px; font-size: 0.92rem; line-height: 1.42; overflow-wrap: anywhere; animation: pop 0.18s ease-out; }
+.msg.in { align-self: flex-start; background: var(--bubble-in); border-top-left-radius: 3px; }
+.msg.out { align-self: flex-end; background: var(--bubble-out); border-top-right-radius: 3px; }
+.msg ul { margin: 4px 0; padding-left: 18px; }
+.msg .t { display: block; text-align: right; font-size: 0.68rem; color: var(--muted); margin-top: 2px; font-family: var(--font-mono); }
+.anexo { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.anexo svg { flex: none; }
+.typing { align-self: flex-start; background: var(--bubble-in); border-radius: 10px; padding: 10px 12px; display: flex; gap: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: 0.15s; } .typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@keyframes pop { from { transform: translateY(4px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .msg, .typing i { animation: none; } .msgs { scroll-behavior: auto; } }
+
+.composer { background: var(--surface); border-top: 1px solid var(--line); padding: 8px; display: grid; gap: 8px; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick:empty { display: none; }
+.quick button { border: 1px solid var(--brand); color: var(--brand); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.quick button:hover { background: var(--brand-soft); }
+.entry { display: flex; gap: 6px; }
+.entry input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 8px 14px; }
+.entry input:disabled { opacity: 0.6; }
+.entry button { border: 0; background: var(--brand); color: var(--brand-ink); border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; flex: none; }
+.entry button:disabled { opacity: 0.4; cursor: default; }
+
+/* Painel comercial / engenharia */
+.panel { display: grid; gap: 16px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.case-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.case-head h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+.case-head .num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap; }
+.pill.alta { background: var(--alta-soft); color: var(--alta); }
+.pill.media { background: var(--media-soft); color: var(--media); }
+.pill.baixa { background: var(--baixa-soft); color: var(--baixa); }
+.pill.none { background: var(--surface-2); color: var(--muted); }
+.pill.st-andamento { background: var(--info-soft); color: var(--info); }
+.pill.st-pronto { background: var(--ok-soft); color: var(--ok); }
+.pill.st-humano { background: var(--media-soft); color: var(--media); }
+
+.meters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.meter span { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.meter b { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Card especial de leitura da fatura Coelba */
+.fatura-box {
+  background: var(--surface-2); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px;
+  display: grid; gap: 8px;
+}
+.fatura-box.lida { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+.fatura-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fatura-grid span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.fatura-grid b { font-family: var(--font-mono); font-size: 0.95rem; }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; padding-top: 16px; }
+.sec h3 { margin: 0 0 8px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.sec.full { grid-column: 1 / -1; }
+dl.kv { margin: 0; display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 5px 12px; font-size: 0.9rem; }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.empty { color: var(--muted); font-size: 0.88rem; font-style: italic; margin: 0; }
+ul.sinais { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 0.9rem; }
+ul.sinais li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
+ul.sinais .pill { margin-top: 1px; min-width: 52px; text-align: center; }
+.resumo { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 0.92rem; margin: 0; }
+.resumo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.next { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 0.92rem; }
+
+.voz-banner {
+  background: var(--brand-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+  font-size: 0.86rem; display: flex; align-items: center; gap: 10px;
+}
+
+/* Fila */
+.fila h2 { margin: 0 0 4px; font-size: 1rem; }
+.fila p { margin: 0 0 12px; color: var(--muted); font-size: 0.85rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 560px; }
+th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.mono { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+tr.live td { background: var(--brand-soft); }
+.tag { font-size: 0.7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+.canal-tag { font-family: var(--font-mono); font-size: 0.72rem; padding: 2px 6px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
+
+.note { font-size: 0.82rem; color: var(--muted); max-width: 82ch; margin: 0; }
+
+@media (max-width: 899px) {
+  .tabs { display: flex; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid[data-view="chat"] .panel { display: none; }
+  .grid[data-view="panel"] .phone { display: none; }
+  .phone { height: 72vh; min-height: 480px; }
+}
+@media (max-width: 600px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .meters, .fatura-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Demonstração interativa · dados fictícios · RMS / Bahia</div>
+      <h1 id="titulo">Pré-Venda 24h no WhatsApp para Energia Solar</h1>
+      <p>Veja o assistente atender um lead à noite, ler automaticamente a <b>foto/PDF da conta de luz (Coelba)</b> e entregar a ficha pronta para o vendedor orçar e agendar a visita técnica.</p>
+      <div class="modos" role="group" aria-label="Perfil de cliente solar">
+        <button type="button" id="modo-res" aria-pressed="true">Residencial (Casa / Condomínio)</button>
+        <button type="button" id="modo-com" aria-pressed="false">Comercial / Empresa (B2B)</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btn-auto" type="button">Simular conversa completa</button>
+      <button class="btn" id="btn-reset" type="button">Recomeçar</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Alternar visão">
+    <button role="tab" id="tab-chat" aria-selected="true" type="button">Conversa do cliente</button>
+    <button role="tab" id="tab-panel" aria-selected="false" type="button">Painel comercial<span class="dot" id="tab-dot" hidden></span></button>
+  </div>
+
+  <main class="grid" id="grid" data-view="chat">
+    <section class="phone" aria-label="Conversa do cliente">
+      <div class="phone-head">
+        <div class="avatar" aria-hidden="true">SB</div>
+        <div><b>Solar Bahia Modelo · Engenharia</b><small>pré-atendimento 24h · online (20:42 · fora do expediente)</small></div>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="composer">
+        <div class="quick" id="quick"></div>
+        <form class="entry" id="entry" autocomplete="off">
+          <input id="campo" type="text" placeholder="Escolha uma opção acima" disabled aria-label="Mensagem">
+          <button id="enviar" type="submit" disabled aria-label="Enviar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Painel comercial e engenharia">
+      <article class="card">
+        <div class="case-head">
+          <div>
+            <div class="num" id="p-num">Orçamento nº 2026-0891 · Origem: Campanha Meta Ads (20:42)</div>
+            <h2 id="p-titulo">Novo pedido de orçamento pelo WhatsApp</h2>
+          </div>
+          <div class="pills">
+            <span class="pill st-andamento" id="p-status">Em qualificação</span>
+            <span class="pill none" id="p-prio">Qualificação —</span>
+          </div>
+        </div>
+
+        <div class="meters">
+          <div class="meter"><span>Triagem</span><b id="m-tempo">0:00</b></div>
+          <div class="meter"><span>Fatura Coelba</span><b id="m-fatura">Pendente</b></div>
+          <div class="meter"><span>Porte est.*</span><b id="m-kwp">—</b></div>
+          <div class="meter"><span>Tempo do vendedor</span><b>0 min</b></div>
+        </div>
+
+        <div class="cols">
+          <div class="sec full">
+            <h3>Leitura automática da conta de luz (OCR / Visão)</h3>
+            <div class="fatura-box" id="fatura-box">
+              <p class="empty" id="fatura-empty">Assim que o cliente enviar a foto ou PDF da conta da Coelba, os dados aparecem extraídos aqui.</p>
+              <div class="fatura-grid" id="fatura-grid" hidden>
+                <div><span>Concessionária</span><b id="f-conc">—</b></div>
+                <div><span>Consumo médio</span><b id="f-kwh">—</b></div>
+                <div><span>Fatura média</span><b id="f-valor">—</b></div>
+                <div><span>Ligação</span><b id="f-fase">—</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3>Dados do lead</h3>
+            <dl class="kv" id="p-dados"></dl>
+          </div>
+          <div class="sec">
+            <h3>Qualificação técnica e comercial</h3>
+            <dl class="kv" id="p-resp"></dl>
+            <p class="empty" id="p-resp-empty">Aparece conforme o cliente responde.</p>
+          </div>
+          <div class="sec full">
+            <h3>Sinais para o vendedor / engenharia</h3>
+            <ul class="sinais" id="p-sinais"></ul>
+            <p class="empty" id="p-sinais-empty">Nenhum sinal ainda.</p>
+          </div>
+          <div class="sec full">
+            <h3>Resumo pronto para o comercial / CRM</h3>
+            <p class="resumo" id="p-resumo">O resumo aparece assim que a qualificação terminar.</p>
+            <div class="resumo-actions">
+              <button class="btn" id="btn-copy" type="button" disabled>Copiar resumo</button>
+              <span id="copy-msg" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="sec full">
+            <h3>Próximo passo sugerido</h3>
+            <div class="next" id="p-next"><span class="empty">Aguardando fim da qualificação.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="voz-banner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div><strong>Upgrade opcional — Retorno por Voz/Telefone com IA:</strong> quando um lead preenche formulário ou anúncio, a IA liga em menos de 1 minuto, confirma o interesse e já envia o WhatsApp para coletar a conta de luz.</div>
+      </div>
+
+      <article class="card fila">
+        <h2>Fila comercial de hoje (RMS / Bahia)</h2>
+        <p>O orçamento desta conversa aparece no topo. As outras linhas são exemplos.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lead</th><th>Cliente</th><th>Local / Tipo</th><th>Fatura</th><th>Canal</th><th>Prioridade</th><th>Situação</th></tr></thead>
+            <tbody id="fila"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <p class="note">*Estimativa indicativa de porte (kWp) apenas para triagem comercial — o dimensionamento oficial e o orçamento fechado são sempre feitos pela engenharia da empresa. Na versão real, o assistente lê fotos/PDFs da fatura Coelba, texto livre e áudio.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const NIVEL = { alta: 3, media: 2, baixa: 1 };
+  const NOME_NIVEL = { alta: "Quente", media: "Média", baixa: "Baixa" };
+
+  const ROTEIRO_RES = [
+    "Quero simular economia",
+    "Marcelo Oliveira",
+    "Lauro de Freitas (Vilas do Atlântico)",
+    "Sim, imóvel próprio",
+    "Telhado cerâmico",
+    "Enviar PDF da conta Coelba",
+    "Financiamento (trocar conta pela parcela)",
+    "Sim, pode agendar para manhã"
+  ];
+
+  const ROTEIRO_COM = [
+    "Quero simular economia",
+    "Andréa Costa · Padaria Costa",
+    "Salvador (Pituba)",
+    "Imóvel próprio da empresa",
+    "Telhado metálico / galpão",
+    "Enviar PDF da conta Coelba",
+    "Financiamento empresarial (BNB / banco)",
+    "Sim, pode agendar para manhã"
+  ];
+
+  const FILA_EXEMPLOS = [
+    ["2026-0890", "Condomínio Praia Mar", "Lauro de Freitas · Cond.", "R$ 4.900/mês", "WhatsApp", "alta", "Fatura lida · enviar proposta"],
+    ["2026-0889", "Eduardo Lima", "Camaçari · Residencial", "R$ 1.150/mês", "Voz IA + WA", "alta", "Visita técnica agendada"],
+    ["2026-0888", "Cláudia Ramos", "Salvador · Residencial", "R$ 420/mês", "WhatsApp", "media", "Aguardando conta de luz"]
+  ];
+
+  const MODOS = {
+    res: {
+      titulo: "Pré-Venda 24h no WhatsApp para Energia Solar (Residencial)",
+      roteiro: ROTEIRO_RES,
+      fatura: { arquivo: "fatura_coelba_marcelo.pdf", conc: "Neoenergia Coelba", kwh: "780 kWh/mês", valor: "R$ 890/mês", fase: "Trifásico (220V)", kwp: "~6,2 kWp", economia: "até ~R$ 760/mês" }
+    },
+    com: {
+      titulo: "Pré-Venda 24h no WhatsApp para Energia Solar (Comercial / B2B)",
+      roteiro: ROTEIRO_COM,
+      fatura: { arquivo: "conta_coelba_padaria_costa.pdf", conc: "Neoenergia Coelba", kwh: "3.450 kWh/mês", valor: "R$ 3.820/mês", fase: "Trifásico B3", kwp: "~27,5 kWp", economia: "até ~R$ 3.300/mês" }
+    }
+  };
+
+  let modo = location.hash === "#comercial" ? "com" : "res";
+
+  const $ = (s) => document.querySelector(s);
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hora = () => "20:" + String(42 + Math.min(9, Math.floor((Date.now() - (caso?.inicio || Date.now())) / 15000))).padStart(2, "0");
+
+  class Cancelado extends Error {}
+  let run = 0;
+  let roteiro = null;
+  let caso;
+  let relogio = null;
+
+  function novoCaso() {
+    return {
+      nome: "", cidade: "", perfil: modo === "res" ? "Residencial" : "Comercial / B2B",
+      telhado: "", pagamento: "", fatura: null, valorInformado: "",
+      respostas: [], sinais: [], status: "andamento", inicio: Date.now(), fim: null, motivoHumano: ""
+    };
+  }
+
+  function confere(id) { if (id !== run) throw new Cancelado(); }
+
+  function addMsg(lado, html) {
+    const box = $("#msgs");
+    const el = document.createElement("div");
+    el.className = "msg " + lado;
+    el.innerHTML = html + '<span class="t">' + hora() + "</span>";
+    box.appendChild(el);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function bot(id, html) {
+    confere(id);
+    const box = $("#msgs");
+    const t = document.createElement("div");
+    t.className = "typing";
+    t.innerHTML = "<i></i><i></i><i></i>";
+    box.appendChild(t);
+    box.scrollTop = box.scrollHeight;
+    await espera(reduz ? 120 : Math.min(1250, 380 + html.replace(/<[^>]+>/g, "").length * 6.5));
+    t.remove();
+    confere(id);
+    addMsg("in", html);
+  }
+
+  function desligaEntrada() {
+    $("#quick").innerHTML = "";
+    const campo = $("#campo");
+    campo.value = ""; campo.disabled = true; campo.placeholder = "Escolha uma opção acima";
+    $("#enviar").disabled = true;
+    $("#entry").onsubmit = (e) => e.preventDefault();
+  }
+
+  function proximoRoteiro(id, aplicar) {
+    if (!roteiro) return;
+    if (!roteiro.length) { roteiro = null; return; }
+    const v = roteiro.shift();
+    setTimeout(() => { if (id === run) aplicar(v); }, reduz ? 260 : 820);
+  }
+
+  function escolher(id, opcoes) {
+    return new Promise((resolve) => {
+      desligaEntrada();
+      let feito = false;
+      const fim = (o) => {
+        if (feito || id !== run) return;
+        feito = true; desligaEntrada(); addMsg("out", esc(o)); resolve(o);
+      };
+      opcoes.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = o; b.onclick = () => fim(o);
+        $("#quick").appendChild(b);
+      });
+      proximoRoteiro(id, (v) => fim(opcoes.includes(v) ? v : opcoes[0]));
+    });
+  }
+
+  function digitar(id, placeholder) {
+    return new Promise((resolve) => {
+      desligaEntrada();
+      const campo = $("#campo");
+      campo.disabled = false; campo.placeholder = placeholder;
+      $("#enviar").disabled = false;
+      if (!roteiro) campo.focus({ preventScroll: true });
+      let feito = false;
+      const fim = (bruto) => {
+        if (feito || id !== run) return;
+        const v = String(bruto).trim();
+        if (!v) return;
+        feito = true; desligaEntrada(); addMsg("out", esc(v)); resolve(v);
+      };
+      $("#entry").onsubmit = (e) => { e.preventDefault(); fim(campo.value); };
+      proximoRoteiro(id, fim);
+    });
+  }
+
+  async function pergunta(id, texto, opcoes, rotulo) {
+    await bot(id, texto);
+    const r = await escolher(id, opcoes);
+    if (rotulo) registra(rotulo, r);
+    return r;
+  }
+
+  async function perguntaTexto(id, texto, placeholder, rotulo) {
+    await bot(id, texto);
+    const r = await digitar(id, placeholder);
+    if (rotulo) registra(rotulo, r);
+    return r;
+  }
+
+  function registra(rotulo, valor) { caso.respostas.push([rotulo, valor]); render(); }
+  function sinal(texto, nivel) { caso.sinais.push({ texto, nivel }); render(); }
+  function prioridade() {
+    return caso.sinais.reduce((max, s) => (!max || NIVEL[s.nivel] > NIVEL[max] ? s.nivel : max), null);
+  }
+
+  async function fluxo(id) {
+    await bot(id, "Olá! Bem-vindo(a) à <b>Solar Bahia Modelo</b>. Mesmo fora do horário comercial, eu já adianto seu pré-orçamento de energia solar em menos de 2 minutos.");
+    const ok = await pergunta(id, "Como posso te ajudar agora?",
+      ["Quero simular economia", "Manutenção / limpeza de placas", "Falar com um consultor amanhã"]);
+    if (ok !== "Quero simular economia") {
+      caso.motivoHumano = ok.startsWith("Manutenção") ? "Solicitação de manutenção/limpeza de sistema existente." : "Cliente preferiu falar diretamente com consultor em horário comercial.";
+      await bot(id, "Combinado! Já deixei seu contato no topo da fila para nossa equipe te chamar logo cedo às 08h00.");
+      caso.status = "humano"; caso.fim = Date.now(); render();
+      return;
+    }
+
+    const nome = await perguntaTexto(id, "Ótimo! Qual é o seu nome" + (modo === "com" ? " e o nome da empresa?" : "?"), modo === "com" ? "Seu nome · Empresa" : "Seu nome");
+    caso.nome = nome; render();
+    const primeiro = esc(String(nome).split(" ")[0]);
+
+    const cidade = await pergunta(id, `Prazer, ${primeiro}! Em qual cidade ou região fica o imóvel?`,
+      ["Salvador (Pituba)", "Lauro de Freitas (Vilas do Atlântico)", "Camaçari", "Outra cidade da RMS / BA"], "Localização");
+    caso.cidade = cidade; render();
+
+    const imovel = await pergunta(id, modo === "com" ? "O imóvel comercial é próprio ou alugado?" : "O imóvel é próprio ou alugado?",
+      modo === "com"
+        ? ["Imóvel próprio da empresa", "Alugado (contrato longo)", "Quero gerar em outro endereço (autoconsumo remoto)"]
+        : ["Sim, imóvel próprio", "Alugado", "Condomínio / área comum"],
+      "Situação do imóvel");
+
+    if (imovel === "Alugado") {
+      sinal("Imóvel alugado: confirmar se há outro imóvel próprio para compensação ou autorização do proprietário.", "media");
+    } else {
+      sinal("Imóvel próprio na área de atuação imediata (RMS/BA): perfil ideal de instalação.", "alta");
+    }
+
+    const telhado = await pergunta(id, "Qual é o tipo de telhado do local?",
+      modo === "com"
+        ? ["Telhado metálico / galpão", "Laje", "Telhado cerâmico", "Estacionamento / solo"]
+        : ["Telhado cerâmico", "Laje", "Telhado metálico", "Fibrocimento / não sei"],
+      "Tipo de telhado");
+    caso.telhado = telhado; render();
+
+    await bot(id, "Agora a parte mais rápida: para a engenharia calcular certinho sua economia, você consegue mandar a <b>foto ou PDF da última conta de luz da Coelba</b> aqui agora?");
+    const envio = await pergunta(id, "Como prefere fazer?", ["Enviar PDF da conta Coelba", "Informar valor médio por texto"]);
+    if (envio === "Enviar PDF da conta Coelba") {
+      const f = MODOS[modo].fatura;
+      addMsg("out", `<span class="anexo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.6"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="1.6"/></svg>${esc(f.arquivo)}</span>`);
+      caso.fatura = f;
+      sinal(`Fatura Coelba lida automaticamente (${f.kwh} · ${f.valor}): orçamento pronto para a engenharia sem retrabalho.`, "alta");
+      if (modo === "com") sinal("Conta B2B acima de R$ 3.000/mês: ticket alto — priorizar atendimento do consultor sênior.", "alta");
+      render();
+      await bot(id, `Li sua conta da <b>${f.conc}</b>! Identifiquei consumo médio de <b>${f.kwh}</b> (${f.valor}, ligação ${f.fase}). Nessa faixa, a economia estimada costuma chegar a <b>${f.economia}</b> (sujeita à conferência da engenharia).`);
+    } else {
+      const val = await pergunta(id, "Sem problema! Qual o valor médio mensal da sua conta de luz hoje?",
+        ["R$ 400 a R$ 800", "R$ 800 a R$ 1.500", "Acima de R$ 1.500", "Abaixo de R$ 400"], "Valor médio informado");
+      caso.valorInformado = val;
+      if (val === "Abaixo de R$ 400") sinal("Fatura baixa (< R$ 400/mês): avaliar viabilidade ou financiamento longo.", "baixa");
+      else sinal(`Consumo informado (${val}): solicitar foto da conta Coelba antes da proposta final.`, "media");
+      render();
+    }
+
+    const pag = await pergunta(id, "Pensando no investimento, qual formato faz mais sentido para você?",
+      modo === "com"
+        ? ["Financiamento empresarial (BNB / banco)", "Pagamento à vista / recursos próprios", "Quero comparar as duas opções"]
+        : ["Financiamento (trocar conta pela parcela)", "Pagamento à vista", "Quero comparar as duas opções"],
+      "Forma de pagamento");
+    caso.pagamento = pag; render();
+
+    const visita = await pergunta(id, "Perfeito! Nossa engenharia já monta o estudo com esses dados. Posso deixar uma ligação rápida ou visita técnica pré-agendada para amanhã?",
+      ["Sim, pode agendar para manhã", "Melhor à tarde", "Prefiro receber a proposta no WhatsApp primeiro"], "Próxima etapa");
+    if (visita.startsWith("Sim")) sinal("Cliente pediu contato/visita já para amanhã de manhã: lead quente pronto para fechamento.", "alta");
+
+    await bot(id, `Tudo pronto, ${primeiro}! Já encaminhei sua ficha completa${caso.fatura ? " com a fatura lida" : ""} para o consultor da região de <b>${esc(cidade)}</b>. Amanhã logo às 08h30 ele te retorna com a simulação detalhada!`);
+    caso.status = "pronto"; caso.fim = Date.now(); render();
+  }
+
+  const STATUS = {
+    andamento: ["Em qualificação", "st-andamento"],
+    pronto: ["Pronto para orçar", "st-pronto"],
+    humano: ["Aguardando consultor", "st-humano"]
+  };
+
+  function kv(pares) {
+    return pares.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("");
+  }
+
+  function resumo() {
+    const f = caso.fatura;
+    const partes = [];
+    partes.push(`${caso.nome} (${caso.perfil}, ${caso.cidade}).`);
+    if (f) partes.push(`Fatura Coelba lida: ${f.kwh} (${f.valor}, ${f.fase}); porte indicativo ${f.kwp}.`);
+    else if (caso.valorInformado) partes.push(`Fatura média informada: ${caso.valorInformado} (PDF pendente).`);
+    if (caso.telhado) partes.push(`Telhado: ${caso.telhado}.`);
+    if (caso.pagamento) partes.push(`Pagamento: ${caso.pagamento}.`);
+    const p = prioridade();
+    if (p) partes.push(`Qualificação: ${NOME_NIVEL[p].toLowerCase()}.`);
+    return partes.join(" ");
+  }
+
+  function render() {
+    const [stTxt, stCls] = STATUS[caso.status];
+    $("#p-status").textContent = stTxt;
+    $("#p-status").className = "pill " + stCls;
+    const p = prioridade();
+    $("#p-prio").textContent = p ? "Lead " + NOME_NIVEL[p] : "Qualificação —";
+    $("#p-prio").className = "pill " + (p || "none");
+    $("#p-titulo").textContent = caso.nome ? caso.nome + (caso.cidade ? " · " + caso.cidade : "") : "Novo pedido de orçamento pelo WhatsApp";
+
+    $("#m-fatura").textContent = caso.fatura ? "Lida (PDF)" : caso.valorInformado ? "Informada" : "Pendente";
+    $("#m-kwp").textContent = caso.fatura ? caso.fatura.kwp : "—";
+
+    const box = $("#fatura-box");
+    if (caso.fatura) {
+      box.classList.add("lida");
+      $("#fatura-empty").hidden = true;
+      $("#fatura-grid").hidden = false;
+      $("#f-conc").textContent = caso.fatura.conc;
+      $("#f-kwh").textContent = caso.fatura.kwh;
+      $("#f-valor").textContent = caso.fatura.valor;
+      $("#f-fase").textContent = caso.fatura.fase;
+    } else {
+      box.classList.remove("lida");
+      $("#fatura-empty").hidden = false;
+      $("#fatura-grid").hidden = true;
+    }
+
+    $("#p-dados").innerHTML = kv([
+      ["Cliente", caso.nome || "—"],
+      ["Perfil", caso.perfil],
+      ["Cidade / Bairro", caso.cidade || "—"],
+      ["Telhado", caso.telhado || "—"],
+      ["Pagamento", caso.pagamento || "—"],
+      ["Canal", "WhatsApp · (71) 9xxxx-0891"]
+    ]);
+
+    $("#p-resp").innerHTML = kv(caso.respostas);
+    $("#p-resp-empty").hidden = caso.respostas.length > 0;
+
+    const sinais = [...caso.sinais].sort((a, b) => NIVEL[b.nivel] - NIVEL[a.nivel]);
+    if (caso.status === "humano" && caso.motivoHumano) sinais.unshift({ texto: caso.motivoHumano, nivel: "media" });
+    $("#p-sinais").innerHTML = sinais.map((s) => `<li><span class="pill ${s.nivel}">${NOME_NIVEL[s.nivel]}</span><span>${esc(s.texto)}</span></li>`).join("");
+    $("#p-sinais-empty").hidden = sinais.length > 0;
+
+    const terminou = caso.status !== "andamento";
+    if (caso.status === "pronto") {
+      $("#p-resumo").textContent = resumo();
+      $("#p-next").innerHTML = `<span class="pill ${p || "ok"}">Gerar proposta 08h30</span><span>${caso.fatura ? "Engenharia já tem consumo, fase e telhado para dimensionar antes mesmo de o vendedor ligar." : "Cobrar foto da conta de luz e agendar visita técnica."}</span>`;
+    } else if (caso.status === "humano") {
+      $("#p-resumo").textContent = `${caso.nome || "Contato"}: ${caso.motivoHumano}`;
+      $("#p-next").innerHTML = '<span class="pill media">Assumir no painel</span><span>Consultor responde direto no WhatsApp da empresa.</span>';
+    } else {
+      $("#p-resumo").textContent = "O resumo aparece assim que a qualificação terminar.";
+      $("#p-next").innerHTML = '<span class="empty">Aguardando fim da qualificação.</span>';
+    }
+    $("#btn-copy").disabled = !terminou;
+
+    const faturaCol = caso.fatura ? caso.fatura.valor : (caso.valorInformado || "—");
+    const linhas = [
+      ["2026-0891", caso.nome || "Em qualificação", (caso.cidade || "RMS/BA") + " · " + (modo === "res" ? "Res." : "B2B"), faturaCol, "WhatsApp", p, stTxt, true],
+      ...FILA_EXEMPLOS.map((r) => [...r, false])
+    ];
+    $("#fila").innerHTML = linhas.map(([num, cli, loc, fat, canal, pr, st, live]) =>
+      `<tr class="${live ? "live" : ""}">
+        <td class="mono">${num}</td>
+        <td>${esc(cli)}${live ? '<span class="tag">agora</span>' : ""}</td>
+        <td>${esc(loc)}</td>
+        <td class="mono">${esc(fat)}</td>
+        <td><span class="canal-tag">${esc(canal)}</span></td>
+        <td><span class="pill ${pr || "none"}">${pr ? NOME_NIVEL[pr] : "—"}</span></td>
+        <td>${esc(st)}</td>
+      </tr>`
+    ).join("");
+
+    if ($("#grid").dataset.view === "chat" && (caso.respostas.length || terminou)) $("#tab-dot").hidden = false;
+  }
+
+  function atualizaRelogio() {
+    const s = Math.floor(((caso.fim || Date.now()) - caso.inicio) / 1000);
+    $("#m-tempo").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function iniciar(auto) {
+    run++;
+    const id = run;
+    roteiro = auto ? [...MODOS[modo].roteiro] : null;
+    caso = novoCaso();
+    $("#msgs").innerHTML = '<div class="day">Hoje · 20:42 (fora do horário comercial)</div>';
+    $("#copy-msg").textContent = "";
+    $("#tab-dot").hidden = true;
+    render();
+    clearInterval(relogio);
+    atualizaRelogio();
+    relogio = setInterval(atualizaRelogio, 1000);
+    fluxo(id).catch((e) => { if (!(e instanceof Cancelado)) console.error(e); });
+  }
+
+  function aplicarModo(novo) {
+    modo = novo;
+    $("#modo-res").setAttribute("aria-pressed", String(modo === "res"));
+    $("#modo-com").setAttribute("aria-pressed", String(modo === "com"));
+    $("#titulo").textContent = MODOS[modo].titulo;
+    iniciar(false);
+  }
+
+  $("#modo-res").onclick = () => aplicarModo("res");
+  $("#modo-com").onclick = () => aplicarModo("com");
+  $("#btn-auto").onclick = () => iniciar(true);
+  $("#btn-reset").onclick = () => iniciar(false);
+
+  $("#btn-copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("#p-resumo").textContent);
+      $("#copy-msg").textContent = "Copiado!";
+    } catch {
+      $("#copy-msg").textContent = "Selecione e copie o texto acima.";
+    }
+    setTimeout(() => { $("#copy-msg").textContent = ""; }, 2500);
+  };
+
+  function abreAba(v) {
+    $("#grid").dataset.view = v;
+    $("#tab-chat").setAttribute("aria-selected", String(v === "chat"));
+    $("#tab-panel").setAttribute("aria-selected", String(v === "panel"));
+    if (v === "panel") $("#tab-dot").hidden = true;
+  }
+  $("#tab-chat").onclick = () => abreAba("chat");
+  $("#tab-panel").onclick = () => abreAba("panel");
+
+  aplicarModo(modo);
+})();
+</script>
+</body>
+</html>

@@ -34,7 +34,7 @@ Claude nem com clientes reais.
 | Playbook + 30 prospects reais na RMS/BA + scripts WhatsApp 1 a 1 + CRM | **Novo e pronto** (Onda 1 Top 12 + Onda 2 com 18 alvos; nenhuma mensagem enviada ainda) | `07-prospeccao/` |
 | Material anterior de prospecção nacional (68 escritórios previdenciários) | Arquivado (disponível para consulta) | `03-comercial/_arquivo/`, `07-prospeccao/_arquivo/` |
 | Guia de triagem previdenciária | Pronto, **falta revisão de um advogado previdenciário** | `02-verticais/advocacia/previdenciario/triagem-por-beneficio.md` |
-| Demo clicável (advocacia) | Publicada; **gravar vídeos de 2 min ou demos para Odonto/Solar** antes dos envios | `demo/triagem-previdenciaria.html` |
+| Demos clicáveis (Advocacia, Odonto/Estética e Energia Solar) | **Todas as 3 prontas** (com simulação completa + painel em tempo real) | `demo/triagem-previdenciaria.html`, `demo/triagem-odontologia.html`, `demo/triagem-energia-solar.html` |
 | Agente (WhatsApp + Claude + painel + avisos por e-mail + documentos) | Pronto no código, 33 testes passando **sem chamar a API** | `agente/` |
 | Conversas de teste (20 cenários) | Prontas, **nunca rodadas** | `agente/avaliacao/` |
 | Deploy (Docker) | Escrito, **build não testado** | `agente/Dockerfile`, `agente/DEPLOY.md` |
@@ -49,11 +49,12 @@ Claude nem com clientes reais.
 ## Próximos passos
 
 ### Vendas e prospecção — RMS/BA (prioridade)
-1. [ ] Preparar uma **demo visual de 2 minutos** para **Odonto/Estética** e outra para **Energia Solar** (como a que já existe de advocacia) para enviar só quando responderem "pode mandar"
-2. [ ] Conferir os 12 alvos da **Onda 1** em [`07-prospeccao/lista-rms-ba.md`](07-prospeccao/lista-rms-ba.md) na Biblioteca de Anúncios da Meta e nos sites
-3. [ ] Enviar as **12 mensagens da Onda 1** ([`07-prospeccao/mensagens-whatsapp.md`](07-prospeccao/mensagens-whatsapp.md)) em 2–3 dias úteis, anotando tempo de resposta e status no [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
-4. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
-5. [ ] Avançar para a **Onda 2** (18 empresas) e ao final do Dia 14 dobrar a aposta no nicho vencedor
+1. [x] Criar demos clicáveis para **Odonto/Estética** (`demo/triagem-odontologia.html`) e **Energia Solar** (`demo/triagem-energia-solar.html`)
+2. [ ] Gravar vídeos de 90s–2min rodando "Simular conversa completa" nas 3 demos (ou publicar link) para enviar só quando responderem "pode mandar"
+3. [ ] Conferir os 12 alvos da **Onda 1** em [`07-prospeccao/lista-rms-ba.md`](07-prospeccao/lista-rms-ba.md) na Biblioteca de Anúncios da Meta e nos sites
+4. [ ] Enviar as **12 mensagens da Onda 1** ([`07-prospeccao/mensagens-whatsapp.md`](07-prospeccao/mensagens-whatsapp.md)) em 2–3 dias úteis, anotando tempo de resposta e status no [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
+5. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
+6. [ ] Avançar para a **Onda 2** (18 empresas) e ao final do Dia 14 dobrar a aposta no nicho vencedor
 
 ### Agente e Voz (técnico)
 1. [ ] Criar a chave da API e colocar créditos no Console
