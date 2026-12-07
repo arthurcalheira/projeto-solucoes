@@ -42,19 +42,21 @@ Claude nem com clientes reais.
 
 ## Links
 
-- **Demo (advocacia):** https://claude.ai/artifact/F6cMDPLxtpidu3ykCvDDLj
-  (com `#varias-areas` no fim, abre o modo para escritórios com várias áreas)
+- **Portal de demos (público):** https://demos-atendimento-ba.vercel.app
+  - **Energia Solar:** https://demos-atendimento-ba.vercel.app/solar (B2B: `#comercial`)
+  - **Odontologia / Estética:** https://demos-atendimento-ba.vercel.app/odonto (Estética: `#estetica`)
+  - **Advocacia:** https://demos-atendimento-ba.vercel.app/advocacia (Várias áreas: `#varias-areas`)
 - **Repositório:** https://github.com/arthurcalheira/projeto-solucoes
 
 ## Próximos passos
 
 ### Vendas e prospecção — RMS/BA (prioridade)
-1. [x] Criar demos clicáveis para **Odonto/Estética** (`demo/triagem-odontologia.html`) e **Energia Solar** (`demo/triagem-energia-solar.html`)
-2. [ ] Gravar vídeos de 90s–2min rodando "Simular conversa completa" nas 3 demos (ou publicar link) para enviar só quando responderem "pode mandar"
-3. [ ] Conferir os 12 alvos da **Onda 1** em [`07-prospeccao/lista-rms-ba.md`](07-prospeccao/lista-rms-ba.md) na Biblioteca de Anúncios da Meta e nos sites
-4. [ ] Enviar as **12 mensagens da Onda 1** ([`07-prospeccao/mensagens-whatsapp.md`](07-prospeccao/mensagens-whatsapp.md)) em 2–3 dias úteis, anotando tempo de resposta e status no [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
+1. [x] Criar e publicar na Vercel as 3 demos clicáveis (`https://demos-atendimento-ba.vercel.app`)
+2. [ ] Abrir nova conversa com o **Gmail conectado** e disparar/criar os rascunhos de [`07-prospeccao/onda-emails-rms.md`](07-prospeccao/onda-emails-rms.md) (Bloco 1: 9 de Energia Solar hoje; Bloco 2+3: 8 amanhã)
+3. [ ] Configurar `/schedule` na nova conversa para monitorar respostas dos e-mails 2x por dia útil e preparar respostas com o link da demo do nicho
+4. [ ] Enviar as mensagens da **Onda 1 no WhatsApp** ([`07-prospeccao/mensagens-whatsapp.md`](07-prospeccao/mensagens-whatsapp.md)) 24–48h após os e-mails (e para as clínicas que só têm WhatsApp), anotando tempo de resposta no [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
 5. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
-6. [ ] Avançar para a **Onda 2** (18 empresas) e ao final do Dia 14 dobrar a aposta no nicho vencedor
+6. [ ] Avançar para a **Onda 2** e ao final do Dia 14 dobrar a aposta no nicho vencedor
 
 ### Agente e Voz (técnico)
 1. [ ] Criar a chave da API e colocar créditos no Console

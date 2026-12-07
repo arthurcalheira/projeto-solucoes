@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstrações — Atendimento 24h no WhatsApp e Voz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f1f3f5;
+  --surface: #ffffff;
+  --ink: #151c24;
+  --muted: #5a6673;
+  --line: #d8dfe6;
+  --solar: #b45309; --solar-soft: #fdecd8;
+  --odonto: #0f6b64; --odonto-soft: #d9efec;
+  --adv: #1b4d6b; --adv-soft: #dde9f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1419; --surface: #172029; --ink: #e8eef4; --muted: #98a6b4; --line: #2a3744;
+    --solar: #f59e0b; --solar-soft: #3d2a0d;
+    --odonto: #4ec4b8; --odonto-soft: #173835;
+    --adv: #6fb0d6; --adv-soft: #1d3446;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5; padding: 32px 18px 48px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; }
+.eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 6px 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; }
+.lead { margin: 0; color: var(--muted); max-width: 64ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--ink); }
+.badge {
+  align-self: flex-start; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+  font-weight: 500; padding: 3px 9px; border-radius: 999px;
+}
+.card.solar .badge { background: var(--solar-soft); color: var(--solar); }
+.card.odonto .badge { background: var(--odonto-soft); color: var(--odonto); }
+.card.adv .badge { background: var(--adv-soft); color: var(--adv); }
+.card h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+.card p { margin: 0; color: var(--muted); font-size: 0.92rem; flex: 1; }
+.cta { font-weight: 600; font-size: 0.9rem; margin-top: 6px; }
+.card.solar .cta { color: var(--solar); }
+.card.odonto .cta { color: var(--odonto); }
+.card.adv .cta { color: var(--adv); }
+footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+footer a { color: inherit; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Demonstrações interativas · dados fictícios · Salvador / RMS – BA</div>
+    <h1>Atendimento 24h no WhatsApp e por Voz</h1>
+    <p class="lead">Escolha um segmento abaixo e clique em <strong>"Simular conversa completa"</strong> para ver o cliente conversando à esquerda e a ficha pronta chegando para a equipe à direita — em tempo real.</p>
+  </header>
+
+  <main class="cards">
+    <a class="card solar" href="/solar">
+      <span class="badge">Energia Solar</span>
+      <h2>Pré-venda + leitura da conta Coelba</h2>
+      <p>Atende leads fora do horário (residencial ou B2B), lê automaticamente o PDF/foto da fatura de energia e entrega a ficha pronta para a engenharia orçar.</p>
+      <span class="cta">Abrir demonstração →</span>
+    </a>
+
+    <a class="card odonto" href="/odonto">
+      <span class="badge">Odonto &amp; Estética</span>
+      <h2>Qualificação e pré-reserva 24h</h2>
+      <p>Acolhe pacientes à noite e nos fins de semana dentro das regras do CFO/CFM, recebe fotos de exames e prepara a agenda da recepção com lembretes.</p>
+      <span class="cta">Abrir demonstração →</span>
+    </a>
+
+    <a class="card adv" href="/advocacia">
+      <span class="badge">Advocacia</span>
+      <h2>Triagem jurídica e coleta de documentos</h2>
+      <p>Identifica o benefício ou área (previdenciário, trabalhista, consumidor), coleta documentos e entrega o resumo priorizado para o advogado analisar.</p>
+      <span class="cta">Abrir demonstração →</span>
+    </a>
+  </main>
+
+  <footer>
+    <span>Arthur Calheira · Salvador / Região Metropolitana (BA)</span>
+    <span>WhatsApp: <a href="https://wa.me/5571986690777" target="_blank" rel="noopener">(71) 98669-0777</a></span>
+  </footer>
+</div>
+</body>
+</html>

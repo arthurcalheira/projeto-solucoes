@@ -324,3 +324,38 @@ Abraço,
 Arthur Calheira
 (71) 98669-0777 · Salvador/BA
 ```
+
+---
+
+## Resposta pronta — Quando responderem "pode mandar" (E-mail 2)
+
+> Usar o link do nicho correspondente:
+> - **Energia Solar:** `https://demos-atendimento-ba.vercel.app/solar` (para B2B: `#comercial`)
+> - **Odontologia:** `https://demos-atendimento-ba.vercel.app/odonto`
+> - **Estética / Harmonização:** `https://demos-atendimento-ba.vercel.app/odonto#estetica`
+> - **Advocacia (Previdenciário):** `https://demos-atendimento-ba.vercel.app/advocacia`
+> - **Advocacia (Várias áreas / Saúde / Trabalhista):** `https://demos-atendimento-ba.vercel.app/advocacia#varias-areas`
+
+```text
+Que bom! Aqui está a demonstração interativa:
+{{LINK_DA_DEMO}}
+
+É só clicar no botão "Simular conversa completa" no topo — leva cerca de 1 minuto. Do lado esquerdo aparece a conversa no WhatsApp e do lado direito o painel da equipe se preenchendo sozinho.
+
+Se fizer sentido, consigo te mostrar em 15 minutos como ficaria com o roteiro da {{EMPRESA}} (tanto no WhatsApp quanto por ligação telefônica com voz natural) e explicar o formato de piloto fechado de 30 dias.
+
+Fica melhor amanhã de manhã ou à tarde? Se preferir falar pelo WhatsApp, meu número é (71) 98669-0777.
+
+Abraço,
+Arthur Calheira
+```
+
+## Follow-up 1 (3 a 4 dias depois, na mesma thread, se não responderem)
+
+```text
+Oi! Só retomando meu e-mail anterior sobre o atendimento 24h no WhatsApp e por ligação para a {{EMPRESA}}. Se não for prioridade agora, sem problema — é só me dar um retorno rápido para eu não incomodar.
+
+Abraço,
+Arthur Calheira
+(71) 98669-0777 · Salvador/BA
+```
