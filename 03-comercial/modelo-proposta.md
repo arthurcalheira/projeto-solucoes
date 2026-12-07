@@ -41,4 +41,4 @@ Vamos implantar um **Assistente de Atendimento e Triagem no WhatsApp** treinado 
 **Para aprovar:** basta responder "de acordo" no WhatsApp para agendarmos o kickoff de 30 minutos e o envio do contrato simples do piloto.
 
 ---
-{{SEU NOME}} · {{CONTATO}} · Salvador / RMS – BA
+Arthur Calheira · WhatsApp: (71) 98669-0777 · Salvador / RMS – BA

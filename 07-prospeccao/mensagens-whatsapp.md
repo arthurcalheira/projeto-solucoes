@@ -1,7 +1,7 @@
 # Scripts de abordagem 1 a 1 no WhatsApp (RMS / Bahia)
 
 > **Antes de enviar:**
-> 1. Troque `{{SEU NOME}}` pelo seu nome real (não precisa de nome de marca agora — apresente-se em primeira pessoa, ex.: *"Sou Arthur, aqui de Salvador, trabalho com automação de atendimento para clínicas..."*).
+> 1. Troque `Arthur Calheira` pelo seu nome real (não precisa de nome de marca agora — apresente-se em primeira pessoa, ex.: *"Sou Arthur, aqui de Salvador, trabalho com automação de atendimento para clínicas..."*).
 > 2. **Não mande link na 1ª mensagem.**
 > 3. **Atenção sobre áudio no WhatsApp:** o código atual já processa **texto, fotos e PDFs**. Se você mencionar que o assistente entende áudio, lembre-se de ligar a transcrição em `agente/app/atendimento.py` (`transcrever_audio()`) antes de subir o primeiro piloto — é rápido de implementar e vale muito na venda.
 
@@ -12,7 +12,7 @@
 ### Frente 1: Clínicas Odontológicas e Estética
 
 #### 1. HOE — Hospital Odontológico Especializado (Pituba / Sh. Paralela)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e por telefone para clínicas odontológicas.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e por telefone para clínicas odontológicas.
 >
 > Vi que vocês têm duas unidades (Pituba e Paralela), atendem 100% particular em implantes e próteses e prometem agendamento rápido pelo WhatsApp. Com esse volume, imagino que a recepção fique bem puxada entre balcão, telefone e mensagens fora do horário.
 >
@@ -21,7 +21,7 @@
 > Posso te mandar um vídeo curto de 2 minutos mostrando como funciona? Se puder encaminhar ao responsável pela gestão da clínica, agradeço muito.
 
 #### 2. Climbahia — Implantes Dentários (Salvador)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com atendimento inteligente no WhatsApp e telefone para clínicas de implantes.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento inteligente no WhatsApp e telefone para clínicas de implantes.
 >
 > Vi que vocês são referência em implantes sem cortes e protocolo dentário, com atendimento de segunda a sexta das 8h às 18h. Em tratamentos de alto valor, muita gente pesquisa e chama à noite ou no fim de semana — e quando só recebe resposta no dia seguinte, o interesse já esfriou.
 >
@@ -30,7 +30,7 @@
 > Posso te mandar uma demonstração rápida de 2 minutos? Se puder repassar ao responsável, agradeço.
 
 #### 3. Royal Face — Pituba (Salvador)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e telefone para clínicas de estética e harmonização.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e telefone para clínicas de estética e harmonização.
 >
 > Vi a unidade de vocês na Pituba (mais de 40 procedimentos e quase 300 avaliações no Google). Com o volume de pessoas perguntando preço e horários o dia todo, boa parte do tempo da recepção vai em responder as mesmas dúvidas e tentar encaixar avaliação.
 >
@@ -39,7 +39,7 @@
 > Posso te mandar um vídeo de 2 minutos mostrando na prática? Se puder encaminhar ao gerente ou franqueado da unidade, agradeço muito.
 
 #### 4. Dra. Larissa Abreu — Harmonização Facial (Caminho das Árvores)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com atendimento automatizado para clínicas de harmonização e estética médica.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento automatizado para clínicas de harmonização e estética médica.
 >
 > Vi que vocês atendem no Caminho das Árvores e também em Feira de Santana, com forte presença digital por aqui. Quando a agenda cresce nas duas unidades, o gargalo costuma ser dar resposta imediata para todo mundo que chama no WhatsApp, inclusive à noite e no sábado.
 >
@@ -52,7 +52,7 @@
 ### Frente 2: Integradoras de Energia Solar
 
 #### 5. Rei da Energia Solar (Av. Tancredo Neves, Salvador)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com atendimento e pré-venda automatizados no WhatsApp para empresas de energia solar.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento e pré-venda automatizados no WhatsApp para empresas de energia solar.
 >
 > Vi que vocês têm 15 anos de mercado e mais de 500 avaliações atendendo Salvador, Lauro de Freitas e Camaçari. Com esse volume, imagino quanto tempo o comercial gasta todo dia fazendo as mesmas perguntas iniciais e cobrando a conta de luz para conseguir orçar.
 >
@@ -61,7 +61,7 @@
 > Posso te mandar uma demonstração de 2 minutos? Se puder encaminhar ao responsável comercial, agradeço muito.
 
 #### 6. Energia Solar Bahia (Stiep, Salvador)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com pré-atendimento automatizado no WhatsApp para integradoras de energia solar.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com pré-atendimento automatizado no WhatsApp para integradoras de energia solar.
 >
 > Vi no site de vocês mais de 150 projetos na Bahia entre casas, empresas e condomínios, com atendimento comercial de 8h às 18h. Muita gente pede orçamento de energia solar à noite ou no fim de semana, quando está em casa olhando a conta da Coelba — e quem responde primeiro costuma levar a visita técnica.
 >
@@ -70,7 +70,7 @@
 > Posso te mandar um vídeo curto de 2 minutos mostrando funcionando? Se puder repassar ao responsável, agradeço.
 
 #### 7. Gauss Energia Solar (Porto Seco, Salvador)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com automação de pré-atendimento comercial no WhatsApp para empresas de energia solar.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com automação de pré-atendimento comercial no WhatsApp para empresas de energia solar.
 >
 > Achei muito bem feito o simulador no site de vocês que já leva os dados direto para o WhatsApp da engenharia. O ponto que costuma travar depois dessa etapa é o vai-e-volta para coletar a conta de luz completa, confirmar perfil do imóvel e filtrar curiosos antes de ocupar o tempo do engenheiro.
 >
@@ -79,7 +79,7 @@
 > Posso te mandar uma demonstração de 2 minutos? Se puder encaminhar ao responsável comercial, agradeço muito.
 
 #### 8. PHD Energia Solar (Av. Tancredo Neves, Salvador)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com pré-venda automatizada no WhatsApp para integradoras de energia solar.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com pré-venda automatizada no WhatsApp para integradoras de energia solar.
 >
 > Vi que vocês atendem Salvador, Lauro de Freitas e várias cidades da Bahia. Quando o comercial está em visita técnica ou obra, responder rápido no WhatsApp e cobrar a conta de luz de cada lead vira um gargalo caro.
 >
@@ -92,7 +92,7 @@
 ### Frente 3: Escritórios de Advocacia
 
 #### 9. Saez Amador Advocacia (Centro, Camaçari)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui da RMS. Trabalho com atendimento e triagem automatizados no WhatsApp para escritórios previdenciários.
+> Olá, tudo bem? Sou Arthur Calheira, aqui da RMS. Trabalho com atendimento e triagem automatizados no WhatsApp para escritórios previdenciários.
 >
 > Vi o trabalho de vocês aí em Camaçari — mais de 2.200 avaliações no Google em benefícios previdenciários é um volume impressionante. Imagino o tamanho da demanda no WhatsApp e quanto tempo a equipe gasta todo dia fazendo a triagem inicial e pedindo documentos.
 >
@@ -101,7 +101,7 @@
 > Posso te mandar uma demonstração de 2 minutos? Se puder encaminhar ao responsável pelo escritório, agradeço muito.
 
 #### 10. Cardoso Advocacia (Caminho das Árvores, Salvador)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com atendimento e triagem automatizados no WhatsApp e telefone para escritórios de advocacia.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento e triagem automatizados no WhatsApp e telefone para escritórios de advocacia.
 >
 > Vi no site de vocês mais de 3.000 casos em Direito à Saúde e a promessa de atendimento em até 3 minutos. Em casos urgentes de negativa de plano de saúde ou liminar, responder rápido faz toda diferença — e manter esse padrão à noite e no fim de semana custa caro em equipe.
 >
@@ -110,7 +110,7 @@
 > Posso te mandar uma demonstração de 2 minutos? Se puder repassar ao responsável pelo atendimento, agradeço muito.
 
 #### 11. Galvão Advocacia Previdenciária (Salvador / Camaçari / Feira)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e por voz para escritórios previdenciários.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e por voz para escritórios previdenciários.
 >
 > Vi que vocês têm 3 unidades na Bahia (Salvador, Camaçari e Feira) e já investem em central 4003 e ferramentas digitais no site. Com atendimento chegando de várias regiões, padronizar a triagem inicial e a coleta de documentos costuma aliviar bastante a equipe.
 >
@@ -119,7 +119,7 @@
 > Posso te mandar uma demonstração de 2 minutos? Se puder encaminhar ao responsável, agradeço muito.
 
 #### 12. Emílio Fraga Advogados (Candeias / Salvador / Catu)
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui da RMS. Trabalho com triagem automatizada no WhatsApp para escritórios trabalhistas e previdenciários.
+> Olá, tudo bem? Sou Arthur Calheira, aqui da RMS. Trabalho com triagem automatizada no WhatsApp para escritórios trabalhistas e previdenciários.
 >
 > Vi que vocês atuam em Candeias, Salvador e Catu com mais de 5.000 clientes e um site bem estruturado. Quando o marketing traz contato todo dia, o que define a conversão é responder rápido e receber os documentos sem deixar o cliente esfriar.
 >
@@ -132,7 +132,7 @@
 ## Modelos reutilizáveis (Onda 2 e Onda 3)
 
 ### Template — Clínica Odonto / Estética
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e telefone para clínicas em {{CIDADE}}.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e telefone para clínicas em {{CIDADE}}.
 >
 > Vi o trabalho de vocês em {{ESPECIALIDADE / BAIRRO}} e notei que o agendamento passa pelo WhatsApp em horário comercial. Hoje, boa parte dos contatos de quem pesquisa procedimentos de alto valor chega à noite ou no fim de semana — e quando a recepção está ocupada no balcão, o lead acaba esfriando.
 >
@@ -141,7 +141,7 @@
 > Posso te mandar um vídeo curto de 2 minutos? Se puder encaminhar ao responsável pela clínica, agradeço muito.
 
 ### Template — Energia Solar
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com pré-venda automatizada no WhatsApp para integradoras de energia solar na RMS.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com pré-venda automatizada no WhatsApp para integradoras de energia solar na RMS.
 >
 > Vi que vocês fazem projetos em {{CIDADE/REGIÃO}}. Sei que o comercial perde muito tempo repetindo perguntas básicas e cobrando a conta de luz — e quando o vendedor está em visita técnica, o lead acaba esperando horas.
 >
@@ -150,7 +150,7 @@
 > Posso te mandar uma demonstração de 2 minutos? Se puder repassar ao responsável comercial, agradeço.
 
 ### Template — Advocacia
-> Olá, tudo bem? Sou {{SEU NOME}}, aqui de Salvador. Trabalho com triagem automatizada no WhatsApp para escritórios de advocacia na RMS.
+> Olá, tudo bem? Sou Arthur Calheira, aqui de Salvador. Trabalho com triagem automatizada no WhatsApp para escritórios de advocacia na RMS.
 >
 > Vi a atuação de vocês em {{ÁREAS}} em {{CIDADE}}. No dia a dia, boa parte do tempo da equipe vai em fazer a primeira triagem e cobrar documentos básicos no WhatsApp.
 >
