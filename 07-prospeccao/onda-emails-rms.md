@@ -1,353 +1,326 @@
 # Onda 1 de e-mails frios — RMS / Bahia (17 destinatários verificados)
 
-> **Estratégia:** priorizamos as empresas da RMS/BA que **têm e-mail comercial/institucional ativo** e **maior chance de abrir e responder** (Energia Solar, Advocacia e Clínicas com e-mail divulgado no site).
->
-> **Boas práticas para não cair no spam do Gmail:**
-> - **Sem link no 1º e-mail** (só pedir permissão para enviar a demo/vídeo de 2 min);
-> - **Criar rascunhos primeiro** ou disparar em lotes pequenos (**máx. 10–15/dia**, com intervalo entre envios);
-> - **Trocar `Arthur Calheira` e `(71) 98669-0777`** antes de enviar;
-> - **Passo seguinte:** 24–48h depois de enviar o e-mail, chamar no WhatsApp 1 a 1 ([`mensagens-whatsapp.md`](mensagens-whatsapp.md)) mencionando o e-mail.
+> **Formato de alta conversão (texto puro, ~85–100 palavras cada):**
+> - Assunto curto (3 a 5 palavras) para não cortar no celular nem parecer disparo de marketing;
+> - Abertura direta na realidade de cada empresa (sem começar falando de "automação");
+> - Destaca **WhatsApp 24h + Atendimento por Ligação (voz natural)** e o argumento de **não precisar contratar mais gente**;
+> - **Sem links no 1º e-mail** (CTA leve pedindo permissão para mandar a simulação de 90 segundos);
+> - **Disparo seguro:** criar como rascunhos primeiro ou enviar em 2 lotes (9 hoje + 8 amanhã) para proteger a entregabilidade do Gmail.
 
 ---
 
-## Bloco 1 — Integradoras de Energia Solar (9 e-mails · maior chance de abertura)
+## Bloco 1 — Integradoras de Energia Solar (9 e-mails · maior taxa de abertura)
 
 ### 1. Rei da Energia Solar (Salvador)
 - **Para:** `comercial@reidaenergiasolar.com.br`
-- **Assunto:** Pré-atendimento e leitura da conta Coelba no WhatsApp da Rei da Energia Solar
+- **Assunto:** Fatura Coelba no WhatsApp
 - **Corpo:**
 ```text
-Olá, equipe comercial da Rei da Energia Solar!
+Olá, pessoal da Rei da Energia Solar — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com automação de pré-atendimento no WhatsApp e por voz para integradoras de energia solar.
+Vi que vocês já passam de 500 avaliações atendendo Salvador, Lauro de Freitas e Camaçari. Com esse volume, quantos orçamentos acabam esfriando à noite ou no fim de semana enquanto a equipe não consegue responder e cobrar a conta da Coelba?
 
-Vi que vocês têm 15 anos de mercado e mais de 500 avaliações atendendo Salvador, Lauro de Freitas e Camaçari. Com esse volume, imagino quanto tempo o comercial gasta todo dia respondendo as mesmas perguntas iniciais e cobrando a conta de luz para conseguir dimensionar.
+Eu monto um atendimento 24h no WhatsApp e por ligação telefônica (voz natural, sem menu de botões): atende em segundos, lê a foto ou PDF da conta de luz automaticamente e entrega para o vendedor o lead já filtrado para orçar — sem precisar contratar mais gente na pré-venda.
 
-Montei um assistente 24h para o próprio WhatsApp da empresa (sem menu de "digite 1, 2, 3"): ele responde na hora mesmo à noite e no fim de semana, recebe e lê automaticamente a foto ou PDF da conta da Coelba (consumo médio, valor e fase), coleta cidade e telhado e entrega ao vendedor a ficha pronta para orçar e agendar visita técnica.
-
-Começamos sempre com um piloto fechado de 30 dias para vocês testarem na prática com os próprios leads. Posso te mandar uma demonstração curta de 2 minutos?
+Tenho uma simulação de 90 segundos lendo uma fatura da Coelba na prática. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 2. Energia Solar Bahia (Salvador)
 - **Para:** `contato@energiasolarbahia.com.br`
-- **Assunto:** Leads fora do horário + leitura automática da conta Coelba
+- **Assunto:** Leads após as 18h · Coelba
 - **Corpo:**
 ```text
-Olá, pessoal da Energia Solar Bahia!
+Olá, pessoal da Energia Solar Bahia — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com pré-venda automatizada no WhatsApp e por telefone para empresas de energia solar.
+Vi que vocês já passaram de 150 projetos na Bahia e atendem de 8h às 18h. Muita gente pede orçamento de energia solar à noite ou no fim de semana, olhando a conta da Coelba em casa — e quem responde primeiro costuma levar a visita técnica.
 
-Vi no site de vocês mais de 150 projetos na Bahia entre casas, empresas e condomínios, com atendimento comercial de 8h às 18h. Muita gente pede orçamento de energia solar à noite ou no fim de semana, quando está em casa olhando a conta da Coelba — e quem responde primeiro costuma levar a visita técnica.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) que responde em segundos, lê automaticamente a foto ou PDF da conta de luz e entrega o lead já qualificado para a engenharia/comercial — sem precisar ampliar a folha de pré-venda.
 
-Desenvolvi um assistente 24h no WhatsApp que responde em segundos, recebe e lê automaticamente a foto/PDF da conta de luz e entrega o lead já qualificado para a engenharia/comercial só gerar a proposta.
-
-Trabalhamos com um piloto pago de 30 dias sem compromisso longo. Posso te enviar um vídeo rápido de 2 minutos mostrando ele lendo uma conta da Coelba na prática?
+Tenho uma simulação de 90 segundos lendo uma fatura da Coelba na prática. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 3. Reconluz Energia Solar (Salvador)
 - **Para:** `contato@reconluz.com.br`
-- **Assunto:** Triagem de leads e conta de luz no WhatsApp da Reconluz
+- **Assunto:** Conta de luz no WhatsApp
 - **Corpo:**
 ```text
-Olá, equipe da Reconluz Energia Solar!
+Olá, pessoal da Reconluz — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com automação de pré-atendimento no WhatsApp para integradoras de energia solar.
+Vi que vocês já passaram de 1.000 projetos instalados em Salvador e região. Com esse movimento, imagino quantas horas o comercial gasta toda semana atendendo ligações repetitivas e cobrando foto da conta da Coelba antes de conseguir orçar.
 
-Vi que vocês já passaram de 1.000 projetos instalados em Salvador e região. Quando a operação tem esse volume, boa parte do tempo da equipe comercial vai em responder leads fora do horário e cobrar foto da conta de luz antes de conseguir montar o orçamento.
+Eu monto um atendimento 24h no WhatsApp e por ligação telefônica (voz natural) que acolhe o lead na hora, lê a foto/PDF da conta de luz automaticamente e entrega a ficha pronta para o vendedor fechar — sem precisar contratar mais gente para triagem.
 
-Faço um assistente 24h no próprio WhatsApp da empresa que conversa de forma natural, lê automaticamente a foto ou PDF da conta da Coelba, coleta telhado e perfil do imóvel e entrega a ficha pronta para o vendedor fechar.
-
-Podemos começar com um piloto de 30 dias. Posso te mandar uma demonstração de 2 minutos para você ver funcionando?
+Tenho uma simulação de 90 segundos lendo uma fatura da Coelba na prática. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 4. Gauss Energia Solar (Salvador)
 - **Para:** `contato@gaussenergia.com.br`
-- **Assunto:** Filtrar leads e ler fatura antes de chegar na engenharia da Gauss
+- **Assunto:** Filtro antes da engenharia
 - **Corpo:**
 ```text
-Olá, equipe da Gauss Energia Solar!
+Olá, pessoal da Gauss — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com automação comercial no WhatsApp para empresas de energia solar.
+Achei muito bem feito o simulador no site de vocês que já manda os dados direto para o WhatsApp da engenharia. O gargalo que costuma aparecer logo depois é o vai-e-volta para cobrar a conta da Coelba completa e filtrar curiosos antes de ocupar o engenheiro.
 
-Achei excelente o simulador no site de vocês que já direciona os dados para o WhatsApp da engenharia. O gargalo que costuma aparecer logo depois é o vai-e-volta para cobrar a conta de luz completa, confirmar tipo de telhado e filtrar curiosos antes de ocupar o tempo do engenheiro.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) que faz esse filtro, lê o PDF/foto da fatura automaticamente e entrega para a engenharia só o caso completo e priorizado — sem aumentar a equipe.
 
-Montei um assistente 24h no WhatsApp que assume essa etapa: conversa de forma natural, lê automaticamente o PDF/foto da fatura da Coelba e entrega para a engenharia apenas os casos completos e priorizados.
-
-Começamos com um piloto fechado de 30 dias. Posso te mandar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos mostrando isso na prática. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 5. PHD Energia Solar (Salvador / RMS)
 - **Para:** `contato@phdenergiasolar.com.br`
-- **Assunto:** Pré-venda 24h no WhatsApp para a equipe da PHD Energia Solar
+- **Assunto:** Leads enquanto o vendedor está em obra
 - **Corpo:**
 ```text
-Olá, pessoal da PHD Energia Solar!
+Olá, pessoal da PHD Energia Solar — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com pré-atendimento automatizado no WhatsApp para integradoras de energia solar na Bahia.
+Vi que vocês atendem Salvador, Lauro de Freitas e várias cidades da Bahia. Quando os consultores estão em visita técnica ou na rua, responder rápido no WhatsApp, atender ligação e cobrar a conta de luz de cada lead vira um gargalo caro.
 
-Vi que vocês atendem Salvador, Lauro de Freitas e várias cidades do estado. Quando os consultores estão em visita técnica ou obra, responder rápido no WhatsApp e cobrar a foto da conta de luz de cada lead vira um gargalo caro.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) que responde em segundos, lê a foto/PDF da fatura da Coelba automaticamente e entrega a ficha pronta para o vendedor só orçar e fechar — sem precisar contratar mais gente na pré-venda.
 
-Faço um assistente 24h no próprio WhatsApp da empresa que responde na hora, lê automaticamente o PDF/foto da conta de luz e entrega a ficha pronta para o vendedor focar em fechar.
-
-Trabalhamos com piloto de 30 dias. Posso te mandar um vídeo curto de 2 minutos mostrando funcionando?
+Tenho uma simulação de 90 segundos na prática. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 6. Limax Energia Solar (Salvador)
 - **Para:** `contato@limax.com.br`
-- **Assunto:** Leitura automática da conta de luz no WhatsApp da Limax
+- **Assunto:** Orçamentos 24h · Limax Solar
 - **Corpo:**
 ```text
-Olá, equipe da Limax Energia Solar!
+Olá, pessoal da Limax — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com automação de atendimento e pré-venda no WhatsApp para empresas de energia solar.
+Vi que vocês recebem pedidos de orçamento na Bahia pelo WhatsApp e pelo fixo. Hoje, quantos leads acabam esfriando à noite, no almoço ou no fim de semana enquanto ninguém consegue responder e coletar a conta de luz?
 
-Vi que vocês fazem orçamentos de energia solar em toda a Bahia com atendimento por WhatsApp e telefone. Montei um assistente 24h (sem menu de botões) que responde os leads na hora — inclusive à noite e no fim de semana —, lê automaticamente a foto ou PDF da conta de luz e entrega ao comercial a ficha pronta para dimensionar.
+Eu monto um atendimento 24h no WhatsApp e por ligação telefônica (voz natural, sem menu numérico) que responde em segundos, lê automaticamente a foto/PDF da conta da Coelba e entrega o resumo pronto para o comercial dimensionar — sem aumentar a folha.
 
-Começamos com um piloto fechado de 30 dias para validar nos próprios leads da empresa. Posso te mandar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos lendo uma fatura da Coelba. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 7. Soleste Energia (Salvador)
 - **Para:** `comercial@solesteenergia.com.br`
-- **Assunto:** Qualificação de leads de solar e baterias no WhatsApp da Soleste
+- **Assunto:** Pré-qualificação solar e baterias
 - **Corpo:**
 ```text
-Olá, equipe comercial da Soleste Energia!
+Olá, comercial da Soleste — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com pré-atendimento automatizado no WhatsApp para integradoras de energia solar.
+Vi que vocês atuam em Salvador com energia solar e armazenamento em baterias. Como é uma venda consultiva, receber o lead já qualificado e com a fatura da Coelba lida antes da conversa poupa horas do consultor.
 
-Vi que vocês atuam em Salvador com sistemas fotovoltaicos e armazenamento em baterias. Como é uma venda consultiva, qualificar bem o perfil do cliente e já receber a conta de luz lida antes da reunião economiza horas da equipe comercial.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) que responde na hora, lê o PDF/foto da conta de luz automaticamente e entrega a ficha pronta para o vendedor focar em fechar — sem precisar contratar mais gente na pré-venda.
 
-Faço um assistente 24h no próprio WhatsApp da empresa que faz essa triagem de forma natural, lê o PDF/foto da fatura da Coelba e entrega o resumo pronto para o consultor.
-
-Começamos com um piloto de 30 dias. Posso te enviar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos mostrando na prática. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 8. Macrosol Energia Solar (Lauro de Freitas)
 - **Para:** `contato@macrosol.com.br`
-- **Assunto:** Atendimento 24h e coleta de conta de luz no WhatsApp da Macrosol
+- **Assunto:** Atendimento 24h · Macrosol
 - **Corpo:**
 ```text
-Olá, pessoal da Macrosol!
+Olá, pessoal da Macrosol — aqui é o Arthur, da RMS.
 
-Sou Arthur Calheira, aqui da RMS. Trabalho com automação de pré-venda no WhatsApp para integradoras de energia solar.
+Vi que vocês atendem toda a região aí de Lauro de Freitas. Quando o cliente pede orçamento de energia solar à noite ou no fim de semana e só recebe resposta no dia seguinte, boa parte já fechou visita com o concorrente.
 
-Vi que vocês ficam em Lauro de Freitas atendendo toda a região. Montei um assistente de IA 24h para o WhatsApp da empresa que atende os leads na hora (mesmo fora do horário comercial), pede e lê automaticamente a foto/PDF da conta da Coelba e entrega a ficha qualificada para o vendedor orçar e agendar a visita.
+Eu monto um atendimento 24h no WhatsApp e por ligação telefônica (voz natural) que responde em segundos, pede e lê a foto/PDF da conta da Coelba automaticamente e entrega o lead pronto para o vendedor orçar — sem aumentar a equipe.
 
-Começamos com um piloto fechado de 30 dias para testar na prática. Posso te mandar uma demonstração rápida de 2 minutos?
+Tenho uma simulação de 90 segundos lendo uma fatura da Coelba. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 9. Cemantech (Salvador / RMS)
 - **Para:** `contato@cemantech.com.br`
-- **Assunto:** Triagem automática de leads (solar, BESS e carregadores) no WhatsApp
+- **Assunto:** Triagem solar, BESS e carregadores
 - **Corpo:**
 ```text
-Olá, equipe da Cemantech!
+Olá, pessoal da Cemantech — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com automação de pré-atendimento comercial no WhatsApp para empresas de energia na RMS.
+Vi que vocês atendem Salvador, Lauro de Freitas e Camaçari com solar, baterias BESS e carregadores veiculares. Com frentes diferentes assim, separar cada demanda, cobrar a conta da Coelba e atender fora do horário costuma travar o comercial.
 
-Vi que vocês atendem Salvador, Lauro de Freitas e Camaçari com energia solar, armazenamento BESS e carregadores veiculares. Com frentes diferentes assim, separar cada tipo de demanda, coletar a fatura da Coelba e entregar o caso organizado para o comercial economiza bastante tempo da equipe.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) que identifica o tipo de projeto, lê o PDF/foto da conta de luz automaticamente e entrega a ficha pronta para o consultor certo — sem precisar contratar mais gente.
 
-Faço um assistente 24h (conversa natural, sem menu de botões) que faz essa triagem e lê a foto/PDF da conta de luz automaticamente. Começamos com um piloto de 30 dias.
-
-Posso te mandar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos na prática. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ---
 
-## Bloco 2 — Escritórios de Advocacia (6 e-mails · alta leitura de e-mail)
+## Bloco 2 — Escritórios de Advocacia (6 e-mails)
 
 ### 10. Cardoso Advocacia (Salvador — Direito à Saúde)
 - **Para:** `contato@cardosoadvocacia.com.br`
-- **Assunto:** Manter resposta em minutos 24h na triagem da Cardoso Advocacia
+- **Assunto:** Resposta em 3 min · 24h
 - **Corpo:**
 ```text
-Olá, equipe da Cardoso Advocacia!
+Olá, equipe da Cardoso Advocacia — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento e triagem automatizados no WhatsApp e por voz para escritórios de advocacia.
+Vi que vocês já passaram de 3.000 casos em Direito à Saúde e prometem atendimento em até 3 minutos. Em negativas de plano de saúde e urgências de liminar, manter esse ritmo à noite, no almoço e no fim de semana custa caro em equipe.
 
-Vi no site de vocês mais de 3.000 casos em Direito à Saúde e a promessa de atendimento em até 3 minutos. Em casos urgentes de negativa de plano de saúde ou liminar, responder na hora faz toda diferença — mas manter esse padrão à noite e nos fins de semana pesa bastante na equipe.
+Eu monto um atendimento 24h no WhatsApp e por ligação telefônica (voz natural) que acolhe o cliente em segundos, coleta e lê fotos/PDFs (negativa do plano, relatório médico) e entrega ao advogado o caso resumido com prioridade — sem nunca dar parecer nem prometer resultado.
 
-Desenvolvi um assistente 24h no próprio WhatsApp do escritório que acolhe o cliente em segundos, faz a triagem inicial, recebe e lê fotos/PDFs (negativa do plano, relatório médico, contrato) e entrega ao advogado o caso resumido com prioridade — sem nunca dar parecer nem prometer resultado.
-
-Começamos com um piloto fechado de 30 dias. Posso enviar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos mostrando o painel na prática. Posso te mandar por aqui?
 
 Atenciosamente,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 11. Habib Advocacia (Salvador — Trabalhista e Previdenciário)
 - **Para:** `contato@habibadvocacia.com.br`
-- **Assunto:** Triagem e coleta de documentos 24h no WhatsApp da Habib Advocacia
+- **Assunto:** Triagem 24h · Habib Advocacia
 - **Corpo:**
 ```text
-Olá, equipe da Habib Advocacia!
+Olá, equipe da Habib Advocacia — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento e triagem automatizados no WhatsApp para escritórios trabalhistas e previdenciários.
+Vi a atuação consolidada de vocês no Salvador Shopping Business em trabalhista e previdenciário. No dia a dia, quantas horas a equipe perde repetindo perguntas iniciais e cobrando CNIS, laudos ou rescisão pelo WhatsApp e telefone?
 
-Vi a atuação consolidada de vocês no Salvador Shopping Business. No dia a dia de previdenciário e trabalhista, boa parte do tempo da equipe vai em responder dúvidas iniciais repetitivas e cobrar documentos básicos (CNIS, laudos, rescisão) pelo WhatsApp.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) que faz a triagem inicial, lê fotos/PDFs dos documentos e entrega ao advogado o caso resumido e priorizado — respeitando integralmente a OAB (nunca dá parecer nem promete resultado), sem precisar aumentar a equipe de atendimento.
 
-Montei um assistente 24h no próprio WhatsApp do escritório que conduz essa triagem de forma natural, lê fotos e PDFs dos documentos e entrega ao advogado a ficha do caso resumida e priorizada (sem nunca dar parecer ou dizer se a pessoa tem direito).
-
-Começamos sempre com um piloto de 30 dias. Posso te mandar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos funcionando na prática. Posso te mandar por aqui?
 
 Atenciosamente,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 12. Joseane Souza Advocacia (Lauro de Freitas — Trabalhista e Previdenciário)
 - **Para:** `contato@joseanesouzaadvocacia.com.br`
-- **Assunto:** Triagem automática no WhatsApp após as calculadoras do site
+- **Assunto:** Depois das calculadoras do site
 - **Corpo:**
 ```text
-Olá, Dra. Joseane e equipe!
+Olá, Dra. Joseane e equipe — aqui é o Arthur, da RMS.
 
-Sou Arthur Calheira, aqui da RMS. Trabalho com triagem automatizada no WhatsApp para escritórios trabalhistas e previdenciários.
+Achei ótimo que o site de vocês em Lauro de Freitas já tem calculadoras ligadas ao WhatsApp. Quando esse cliente chama à noite ou no fim de semana, responder na hora e já coletar os documentos básicos faz muita diferença na conversão.
 
-Achei muito legal que o site de vocês em Lauro de Freitas já tem calculadoras que levam o cliente direto para o WhatsApp. Quando esse contato chega à noite ou no fim de semana, responder na hora e já coletar os documentos básicos aumenta bastante o aproveitamento dos casos.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) que continua essa conversa, recebe e lê fotos/PDFs dos documentos e entrega a ficha organizada para o advogado analisar (sem nunca dar parecer nem prometer resultado).
 
-Faço um assistente 24h no próprio WhatsApp do escritório que faz as perguntas de triagem, recebe e lê fotos/PDFs dos documentos e entrega a ficha organizada para o advogado analisar (nunca dá parecer nem promete resultado).
-
-Trabalhamos com um piloto de 30 dias. Posso te mandar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos na prática. Posso te mandar por aqui?
 
 Atenciosamente,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 13. Carla Vitória Advocacia Previdenciária (Salvador)
 - **Para:** `juridico@advocaciacv.adv.br`
-- **Assunto:** Triagem previdenciária e coleta de CNIS/laudos 24h no WhatsApp
+- **Assunto:** Triagem previdenciária 24h
 - **Corpo:**
 ```text
-Olá, Dra. Carla Vitória e equipe!
+Olá, Dra. Carla Vitória e equipe — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento e triagem automatizados no WhatsApp para escritórios previdenciários.
+Vi o trabalho de vocês focado em Direito Previdenciário aqui em Salvador. Em previdenciário, boa parte do tempo da equipe vai em identificar o benefício, explicar documentos e cobrar CNIS e laudos pelo WhatsApp e telefone.
 
-Vi o foco da equipe de vocês em Direito Previdenciário aqui em Salvador. Desenvolvi um assistente específico para triagem previdenciária no próprio WhatsApp do escritório, 24h: identifica o benefício (aposentadoria, incapacidade, BPC, pensão ou negativa do INSS), recebe e lê fotos/PDFs de CNIS e laudos e entrega ao advogado a ficha resumida com prioridade — respeitando integralmente as regras da OAB.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) feito sob medida para previdenciário: faz a triagem por benefício, lê fotos/PDFs de documentos e entrega ao advogado o caso resumido e com prioridade (nunca dá parecer nem promete resultado) — sem precisar contratar mais gente para triagem.
 
-Começamos com um piloto fechado de 30 dias. Posso te enviar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos na prática. Posso te mandar por aqui?
 
 Atenciosamente,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 14. Carvalho e Santa Ana Advocacia (Salvador — Previdenciário)
 - **Para:** `carvalhosantaana@outlook.com`
-- **Assunto:** Triagem previdenciária 24h no WhatsApp do escritório
+- **Assunto:** Triagem INSS no WhatsApp e telefone
 - **Corpo:**
 ```text
-Olá, equipe da Carvalho e Santa Ana Advocacia!
+Olá, equipe da Carvalho e Santa Ana — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com triagem automatizada no WhatsApp para escritórios previdenciários.
+No dia a dia do previdenciário, boa parte do tempo vai em responder as mesmas perguntas iniciais e cobrar CNIS e laudos — além dos clientes que chamam fora do horário com prazo de recurso correndo.
 
-Montei um assistente 24h para o próprio WhatsApp do escritório que faz as perguntas iniciais de cada benefício do INSS, pede e lê fotos/PDFs dos documentos e entrega ao advogado a ficha do caso resumida e com prioridade (inclusive sinalizando negativas com prazo de recurso correndo). Ele nunca dá parecer nem promete resultado.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural) que faz a triagem de cada benefício, lê fotos/PDFs dos documentos e entrega ao advogado a ficha pronta com prioridade (nunca dá parecer nem promete resultado), sem precisar aumentar a equipe.
 
-Começamos sempre com um piloto de 30 dias. Posso te mandar uma demonstração rápida de 2 minutos?
+Tenho uma simulação de 90 segundos mostrando na prática. Posso te mandar por aqui?
 
 Atenciosamente,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
-### 15. Galvão Advocacia Previdenciária (Salvador / Camaçari / Feira — Ângulo Upgrade / Voz)
+### 15. Galvão Advocacia Previdenciária (Salvador / Camaçari / Feira — Ângulo Voz / 4003)
 - **Para:** `atendimento@galvaoeadvogados.com.br`
-- **Assunto:** Atendimento 24h por voz (central 4003) e triagem documental no WhatsApp
+- **Assunto:** Atendimento por voz na central 4003
 - **Corpo:**
 ```text
-Olá, equipe da Galvão Advocacia!
+Olá, equipe da Galvão Advocacia — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com automação de atendimento por WhatsApp e por voz (telefone com IA) para escritórios previdenciários.
+Vi que vocês já investem forte em tecnologia (calculadoras, atendimento digital e central 4003, com expediente até 17h).
 
-Vi que vocês já investem forte em tecnologia (calculadoras, atendimento digital nas unidades da Bahia e central 4003). Justamente por já estarem à frente nisso, queria te mostrar como estamos combinando triagem com leitura de documentos no WhatsApp 24h com atendimento telefônico por voz com IA para cobrir horários de pico e fora do expediente (após as 17h).
+Justamente por já estarem à frente nisso, queria te mostrar como estamos usando atendimento telefônico por voz com IA (voz natural, sem menu de "digite 1, 2, 3") integrado ao WhatsApp para cobrir ligações em horário de pico e depois das 17h — entregando o caso resumido no painel sem precisar ampliar a central.
 
-Faz sentido te mandar uma demonstração curta de 2 minutos?
+Posso te mandar uma demonstração curta de 90 segundos?
 
 Atenciosamente,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ---
 
-## Bloco 3 — Clínicas Odontológicas e Estética (2 e-mails verificados nos sites)
-
-> *Nota:* a maioria das clínicas da RMS só divulga WhatsApp (não e-mail) — por isso, para Odonto/Estética, a força principal virá na sequência pelo WhatsApp 1 a 1 ([`mensagens-whatsapp.md`](mensagens-whatsapp.md)).
+## Bloco 3 — Clínicas Odontológicas e Estética (2 e-mails verificados)
 
 ### 16. Climbahia — Implantes Dentários (Salvador)
 - **Para:** `contato@climbahia.com.br`
-- **Assunto:** Atendimento 24h no WhatsApp e telefone para pacientes de implantes
+- **Assunto:** Pacientes de implante após as 18h
 - **Corpo:**
 ```text
-Olá, equipe da Climbahia!
+Olá, equipe da Climbahia — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e por voz para clínicas de implantes.
+Vi o trabalho de vocês com implantes sem cortes e protocolo dentário em Salvador (seg–sex, 8h às 18h). Em tratamentos de alto valor, quantos pacientes ligam no horário de pico ou chamam no WhatsApp à noite e acabam esfriando até o dia seguinte?
 
-Vi que vocês são referência em implantes sem cortes e protocolo dentário em Salvador, com expediente de segunda a sexta das 8h às 18h. Em tratamentos de alto valor, muitos pacientes pesquisam e chamam à noite ou no fim de semana — e quando só recebem resposta no dia seguinte, o interesse já esfriou.
+Eu monto um atendimento 24h no WhatsApp e por ligação telefônica (voz natural, sem menu numérico) que responde em segundos dentro das regras do CFO, recebe foto de radiografia, pré-reserva a avaliação para às 8h e confirma consultas para reduzir faltas — sem precisar contratar mais uma recepcionista.
 
-Montei um assistente 24h (conversa natural, sem menu de botões) que acolhe o paciente na hora, responde dúvidas iniciais dentro das regras do CFO, recebe foto de radiografia se ele já tiver e deixa a avaliação pré-reservada para a recepção confirmar às 8h — além de poder ajudar na confirmação por voz/WhatsApp para reduzir faltas.
-
-Começamos com um piloto fechado de 30 dias. Posso te enviar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos feita para clínica de implantes. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
 
 ### 17. Dra. Larissa Abreu — Harmonização Facial (Salvador / Feira)
 - **Para:** `contato@dralarissaabreu.com.br`
-- **Assunto:** Atendimento 24h no WhatsApp para as duas unidades (Salvador e Feira)
+- **Assunto:** Agenda no WhatsApp e telefone · 24h
 - **Corpo:**
 ```text
-Olá, equipe da Dra. Larissa Abreu!
+Olá, equipe da Dra. Larissa Abreu — aqui é o Arthur, de Salvador.
 
-Sou Arthur Calheira, aqui de Salvador. Trabalho com atendimento automatizado no WhatsApp e por telefone para clínicas de estética e harmonização.
+Vi a estrutura de vocês no Caminho das Árvores e em Feira de Santana. Com duas unidades e busca digital forte, manter resposta imediata no WhatsApp e no telefone à noite, no sábado ou quando a recepção está ocupada no balcão costuma custar caro em equipe.
 
-Vi a presença digital forte de vocês no Caminho das Árvores e em Feira de Santana. Quando a agenda cresce nas duas unidades, o gargalo costuma ser responder em segundos quem chama à noite, no sábado ou enquanto a recepção está ocupada no balcão.
+Eu monto um atendimento 24h no WhatsApp e por ligação (voz natural, sem botões) que acolhe dentro das regras do CFM, identifica o procedimento e a unidade preferida, pré-reserva a avaliação e confirma consultas para reduzir faltas — sem precisar contratar mais gente na recepção.
 
-Desenvolvi um assistente 24h com conversa natural (sem botões) que qualifica o procedimento dentro das normas do CFM, identifica a unidade e o turno preferidos e deixa tudo pronto no painel para a recepção confirmar — além de confirmar consultas para reduzir faltas.
-
-Começamos com um piloto de 30 dias. Posso te mandar uma demonstração de 2 minutos?
+Tenho uma simulação de 90 segundos feita para harmonização. Posso te mandar por aqui?
 
 Abraço,
 Arthur Calheira
-WhatsApp: (71) 98669-0777 · Salvador/BA
+(71) 98669-0777 · Salvador/BA
 ```
