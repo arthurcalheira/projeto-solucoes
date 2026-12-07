@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; [ -x agente/.venv/bin/pip ] || python3 -m venv agente/.venv; agente/.venv/bin/pip install --disable-pip-version-check -q -r agente/requirements-dev.txt; touch \"$HOME/.bashrc\"; sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\"; line=$(printf 'export PATH=\"%s:$PATH\"' \"$PWD/agente/.venv/bin\"); grep -qxF \"$line\" \"$HOME/.bashrc\" || printf '%s\\n' \"$line\" >> \"$HOME/.bashrc\""
+}
