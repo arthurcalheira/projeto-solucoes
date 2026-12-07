@@ -17,14 +17,15 @@ from urllib.parse import parse_qs, quote
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 
-from .ficha import ASSUNTOS, CASO_DE
+from .ficha import CASO_DE, rotulo_assunto
 
 router = APIRouter(prefix="/painel")
 
 COOKIE = "painel_sessao"
 STATUS = {"bot": "Com o agente", "humano": "Com a equipe", "concluido": "Pronto para análise"}
 PRIORIDADE = {"alta": "Alta", "media": "Média", "baixa": "Baixa", "": "—"}
-AUTOR = {"cliente": "Cliente", "agente": "Agente", "equipe": "Equipe"}
+AUTOR = {"cliente": "Cliente", "agente": "Agente", "equipe": "Equipe", "voz": "Ligação (Voz IA)"}
+CANAIS = {"whatsapp": "WhatsApp", "voz": "Voz IA", "whatsapp+voz": "WhatsApp + Voz"}
 JANELA_WHATSAPP = timedelta(hours=24)
 
 ESTILO = """
@@ -50,9 +51,10 @@ th { color: var(--suave); font-size: 0.75rem; text-transform: uppercase; letter-
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
 dt { color: var(--suave); } dd { margin: 0; overflow-wrap: anywhere; }
 ul { margin: 0; padding-left: 18px; }
-.msg { padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; background: var(--bg); }
+.msg { padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; background: var(--bg); white-space: pre-wrap; }
 .msg small { color: var(--suave); }
 .msg.equipe { border-left: 3px solid var(--marca); }
+.msg.voz { border-left: 3px solid var(--media); }
 textarea { width: 100%; min-height: 80px; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--linha); background: var(--sup); color: var(--tinta); }
 input[type=password] { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--linha); width: 100%; max-width: 320px; }
 button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--marca); background: var(--marca); color: #fff; cursor: pointer; }
@@ -105,10 +107,11 @@ def _hora(iso: str | None) -> str:
 # ---------- Login ----------
 
 @router.get("/entrar")
-async def tela_entrar(erro: str = "") -> HTMLResponse:
+async def tela_entrar(request: Request, erro: str = "") -> HTMLResponse:
+    titulo = request.app.state.cfg.escritorio.titulo_painel
     msg = "<p class='aviso'>Senha incorreta.</p>" if erro else ""
-    return _pagina("Entrar no painel", f"""
-      <div class='card'><h1>Painel do escritório</h1>{msg}
+    return _pagina(f"Entrar · {titulo}", f"""
+      <div class='card'><h1>{escape(titulo)}</h1>{msg}
       <form method='post' action='/painel/entrar'>
         <p><label for='senha'>Senha do painel</label><br><input id='senha' name='senha' type='password' autofocus></p>
         <button type='submit'>Entrar</button>
@@ -141,6 +144,7 @@ async def sair() -> Response:
 @router.get("")
 async def lista(request: Request) -> HTMLResponse:
     _exigir(request)
+    esc = request.app.state.cfg.escritorio
     casos = request.app.state.memoria.listar_casos()
     ordem = {"humano": 0, "concluido": 1, "bot": 2}
     casos.sort(key=lambda c: ordem.get(c["status"], 3))
@@ -148,19 +152,21 @@ async def lista(request: Request) -> HTMLResponse:
     for c in casos:
         f = c["ficha"] or {}
         nome = f.get("nome") or c["nome_perfil"] or "Sem nome"
+        canal = CANAIS.get(c.get("canal", "whatsapp"), c.get("canal", "WhatsApp"))
         linhas.append(
             f"<tr><td><a href='/painel/caso/{quote(c['telefone'])}'>{escape(nome)}</a></td>"
-            f"<td>{escape(ASSUNTOS.get(f.get('assunto', ''), '') or '—')}</td>"
+            f"<td>{escape(rotulo_assunto(f.get('assunto', '')) or '—')}</td>"
+            f"<td><span class='pill'>{escape(canal)}</span></td>"
             f"<td>{_pill_prioridade(f.get('prioridade', ''))}</td>"
             f"<td>{STATUS.get(c['status'], c['status'])}</td>"
             f"<td>{_hora(c['atualizado_em'])}</td></tr>"
         )
-    tabela = "".join(linhas) or "<tr><td colspan='5'>Nenhum caso ainda. Eles aparecem aqui quando alguém escrever no WhatsApp.</td></tr>"
-    return _pagina("Casos", f"""
-      <div class='topo'><h1>Casos</h1>
+    tabela = "".join(linhas) or "<tr><td colspan='6'>Nenhum atendimento ainda. Eles aparecem aqui quando alguém escrever no WhatsApp ou ligar.</td></tr>"
+    return _pagina(esc.titulo_painel, f"""
+      <div class='topo'><h1>{escape(esc.nome)} · Casos</h1>
         <form method='post' action='/painel/sair'><button class='sec' type='submit'>Sair</button></form></div>
       <div class='card'><table>
-        <thead><tr><th>Cliente</th><th>Assunto</th><th>Prioridade</th><th>Situação</th><th>Atualizado</th></tr></thead>
+        <thead><tr><th>Cliente</th><th>Assunto</th><th>Canal</th><th>Prioridade</th><th>Situação</th><th>Atualizado</th></tr></thead>
         <tbody>{tabela}</tbody></table></div>""")
 
 
@@ -169,18 +175,26 @@ async def lista(request: Request) -> HTMLResponse:
 @router.get("/caso/{telefone}")
 async def ver_caso(telefone: str, request: Request, erro: str = "") -> HTMLResponse:
     _exigir(request)
+    esc = request.app.state.cfg.escritorio
     memoria = request.app.state.memoria
     caso = memoria.caso(telefone)
     if not caso:
         raise HTTPException(status_code=404)
     f = caso["ficha"] or {}
     nome = f.get("nome") or caso["nome_perfil"] or "Sem nome"
+    canal = CANAIS.get(caso.get("canal", "whatsapp"), caso.get("canal", "WhatsApp"))
 
     dados = [
-        ("Telefone", telefone), ("Situação", STATUS.get(caso["status"], caso["status"])),
-        ("Caso de", CASO_DE.get(f.get("caso_de", ""), "") or "—"), ("Assunto", ASSUNTOS.get(f.get("assunto", ""), "") or "—"),
-        ("Benefício negado", f.get("beneficio_negado") or "—"), ("Cidade", f.get("cidade_uf") or "—"),
+        ("Telefone", telefone),
+        ("Canal", canal),
+        ("Situação", STATUS.get(caso["status"], caso["status"])),
+        ("Assunto", rotulo_assunto(f.get("assunto", "")) or "—"),
+        ("Cidade", f.get("cidade_uf") or "—"),
     ]
+    if f.get("caso_de"):
+        dados.insert(3, ("Perfil", CASO_DE.get(f["caso_de"], f["caso_de"])))
+    if esc.nicho == "previdenciario" or f.get("beneficio_negado"):
+        dados.append(("Benefício negado", f.get("beneficio_negado") or "—"))
     if caso["motivo_humano"]:
         dados.append(("Motivo", caso["motivo_humano"]))
     dl = "".join(f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in dados)
@@ -195,7 +209,7 @@ async def ver_caso(telefone: str, request: Request, erro: str = "") -> HTMLRespo
     pendentes = "".join(f"<li>{escape(d)}</li>" for d in f.get("documentos_pendentes", [])) or "<li>Nenhum.</li>"
 
     conversa = "".join(
-        f"<div class='msg {m['autor']}'><small>{AUTOR.get(m['autor'], m['autor'])} · {_hora(m['criado_em'])}</small><br>"
+        f"<div class='msg {escape(m['autor'])}'><small>{AUTOR.get(m['autor'], m['autor'])} · {_hora(m['criado_em'])}</small><br>"
         + (f"<a href='/painel/documento/{m['documento_id']}' target='_blank' rel='noopener'>{escape(m['texto'])}</a>" if m["documento_id"] else escape(m["texto"]))
         + "</div>"
         for m in memoria.transcricao(telefone)
@@ -204,8 +218,8 @@ async def ver_caso(telefone: str, request: Request, erro: str = "") -> HTMLRespo
     ultima = memoria.ultima_do_cliente(telefone)
     fora_da_janela = ultima is None or datetime.now(timezone.utc) - ultima > JANELA_WHATSAPP
     aviso_janela = (
-        "<p class='aviso'>Já se passaram mais de 24 h desde a última mensagem do cliente. "
-        "O WhatsApp só permite responder com uma mensagem de modelo aprovada pela Meta.</p>"
+        "<p class='aviso'>Já se passaram mais de 24 h desde a última mensagem do cliente no WhatsApp. "
+        "Para iniciar ou retomar conversa fora da janela, a Meta exige mensagem de modelo aprovada.</p>"
         if fora_da_janela else ""
     )
     aviso_erro = "<p class='aviso'>A mensagem não foi enviada. Confira a conexão com o WhatsApp e tente de novo.</p>" if erro else ""
@@ -220,14 +234,14 @@ async def ver_caso(telefone: str, request: Request, erro: str = "") -> HTMLRespo
         <a href='/painel'>← Todos os casos</a></div>
       <div class='grade'>
         <div class='card'><h2>Dados</h2><dl>{dl}</dl></div>
-        <div class='card'><h2>Resumo para o advogado</h2><p>{escape(f.get('resumo_para_advogado') or 'A triagem ainda não terminou.')}</p>
+        <div class='card'><h2>{escape(esc.rotulo_resumo)}</h2><p>{escape(f.get('resumo_para_advogado') or 'A triagem ainda não terminou.')}</p>
           <h2>Sinais para análise</h2><ul>{sinais or '<li>Nenhum ainda.</li>'}</ul></div>
         <div class='card'><h2>Respostas da triagem</h2><dl>{respostas or '<dd>Nenhuma ainda.</dd>'}</dl></div>
         <div class='card'><h2>Arquivos recebidos</h2><ul>{lista_docs}</ul>
           <h2 style='margin-top:12px'>Documentos pendentes</h2><ul>{pendentes}</ul></div>
       </div>
-      <div class='card'><h2>Conversa</h2>{conversa or '<p>Sem mensagens.</p>'}</div>
-      <div class='card'><h2>Responder pelo WhatsApp do escritório</h2>{aviso_janela}{aviso_erro}
+      <div class='card'><h2>Conversa e ligações</h2>{conversa or '<p>Sem registros.</p>'}</div>
+      <div class='card'><h2>Responder pelo WhatsApp</h2>{aviso_janela}{aviso_erro}
         <form method='post' action='/painel/caso/{tel}/responder'>
           <label for='texto' class='aviso' style='color:var(--suave)'>Ao responder, o agente para de atender este contato até você devolver.</label>
           <textarea id='texto' name='texto' required></textarea>

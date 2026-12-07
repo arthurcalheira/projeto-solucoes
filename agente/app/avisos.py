@@ -14,9 +14,9 @@ import smtplib
 from dataclasses import dataclass, field
 from email.message import EmailMessage
 
-import httpx2 as httpx
+import httpx
 
-from .ficha import ASSUNTOS, Ficha
+from .ficha import Ficha, rotulo_assunto
 from .whatsapp import mascarar
 
 log = logging.getLogger(__name__)
@@ -40,7 +40,7 @@ class ConfigEmail:
 
 def montar_email(evento: str, telefone: str, ficha: Ficha | None, motivo: str, painel_url: str, remetente: str, destinatarios: tuple[str, ...]) -> EmailMessage:
     nome = (ficha.nome if ficha and ficha.nome else "") or f"contato {mascarar(telefone)}"
-    assunto = ASSUNTOS[ficha.assunto] if ficha and ficha.assunto else "assunto a definir"
+    assunto = rotulo_assunto(ficha.assunto) if ficha and ficha.assunto else "assunto a definir"
     prioridade = PRIORIDADE[ficha.prioridade if ficha else ""]
     link = f"{painel_url.rstrip('/')}/painel/caso/{telefone}" if painel_url else "(configure PAINEL_URL)"
 

@@ -1,9 +1,8 @@
-# Agente de triagem previdenciária
+# Agente de atendimento 24h (WhatsApp + Voz)
 
-Atende clientes de escritórios previdenciários pelo WhatsApp, faz a triagem
-por benefício, lê fotos e PDFs de documentos, monta a ficha do caso e passa
-para uma pessoa da equipe quando precisa. Implementa o produto descrito em
-[`02-verticais/advocacia/previdenciario/`](../02-verticais/advocacia/previdenciario/).
+Atende clientes pelo WhatsApp (texto, **áudio**, fotos e PDFs) e recebe ligações
+por **Voz com IA** no mesmo painel. Funciona de forma **multi-nicho**, com perfis
+prontos para **Energia Solar**, **Odontologia/Estética** e **Advocacia Previdenciária**.
 
 ## Como funciona
 
@@ -13,37 +12,44 @@ WhatsApp (cliente)
    ▼
 app/main.py ──► app/atendimento.py
                   │ junta mensagens seguidas (ex.: 3 fotos) numa resposta só
-                  │ baixa fotos e PDFs; áudio → transcrição (ponto a ligar)
+                  │ baixa fotos/PDFs; áudio → app/transcricao.py (Whisper/Groq)
                   ▼
                 app/agente.py ──► API do Claude
-                  │   prompt do escritório (em cache) + histórico + data/hora
+                  │   prompt fixo do nicho (em cache) + histórico + data/hora
                   │   resposta estruturada: mensagens + ação + ficha do caso
                   ▼
-                app/memoria.py (SQLite: histórico, conversa, ficha, status)
+                app/memoria.py (SQLite WAL: histórico, conversa, canal, ficha)
                 app/documentos.py (fotos e PDFs guardados no disco)
                   │
                   ├─► responde no WhatsApp
-                  └─► ação "humano" ou "concluido" → app/avisos.py (e-mail e/ou webhook)
+                  └─► ação "humano" ou "concluido" → app/avisos.py (e-mail / webhook)
 
-Advogado ──► /painel (app/painel.py): casos, ficha, documentos, conversa,
-             resposta pelo WhatsApp do escritório e devolução ao agente
+Telefone / Voz IA (Retell, Vapi, ElevenLabs)
+   │ POST /webhook/voz (cabeçalho X-Voz-Token)
+   ▼
+app/voz.py ──► registra ligação + atualiza ficha + passa contexto ao agente do WhatsApp
+
+Equipe ──► /painel (app/painel.py): casos (WhatsApp e Voz), ficha, documentos,
+           conversa completa, resposta pelo WhatsApp e devolução ao agente
 ```
 
 | Arquivo | O que faz |
 |---|---|
-| `prompts/sistema.md` | Instruções do agente. Os `{{...}}` vêm do `escritorio.json` e o guia de triagem é incluído automaticamente |
-| `escritorio.example.json` | Dados de cada escritório: nome, prazo de retorno, honorários, horário e guia de triagem |
-| `app/ficha.py` | Formato da ficha do caso e da resposta do agente |
-| `app/agente.py` | Chamada ao Claude, com cache, saída estruturada e tratamento de recusa e erro |
+| `perfis/*.example.json` e `escritorio.example.json` | Perfis prontos por nicho (Energia Solar, Odontologia/Estética e Previdenciário) |
+| `prompts/` e `guias/` | Prompts fixos (em cache) e guias de qualificação por nicho |
+| `app/ficha.py` | Formato da ficha, schema dinâmico por nicho e rótulos legíveis |
+| `app/agente.py` | Chamada ao Claude com cache, saída estruturada e fallback para humano |
 | `app/atendimento.py` | Fluxo da conversa, agrupamento de mensagens, mídias e passagem para humano |
+| `app/transcricao.py` | Transcrição de áudios do WhatsApp via API OpenAI-compatible (Groq/OpenAI Whisper) |
+| `app/voz.py` e `VOZ.md` | Webhook `POST /webhook/voz` (Retell, Vapi, ElevenLabs ou padrão) e guia de telefonia |
 | `app/whatsapp.py` | Webhook, envio de mensagens e download de mídias da Cloud API |
-| `app/memoria.py` | Banco SQLite: histórico da API, conversa legível, documentos, ficha e status |
+| `app/memoria.py` | Banco SQLite (WAL): histórico da API, transcrição legível, canal, documentos e ficha |
 | `app/documentos.py` | Guarda no disco as fotos e PDFs recebidos |
 | `app/avisos.py` | Avisa a equipe por e-mail (SMTP) e/ou webhook |
-| `app/painel.py` | Painel web do advogado |
-| `app/main.py` | Servidor HTTP: `/webhook`, `/painel` e a API `/casos` |
-| `simulador.py` | Conversa pelo terminal, sem WhatsApp |
-| `avaliacao/` | 20 conversas de teste e o script que confere as regras |
+| `app/painel.py` | Painel web da equipe (WhatsApp + Voz unificados) |
+| `app/main.py` | Servidor HTTP: `/webhook`, `/webhook/voz`, `/painel` e `/casos` |
+| `simulador.py` | Conversa pelo terminal (suporta `/foto`, `/pdf` e `/audio`) |
+| `avaliacao/` | 20 conversas de teste do perfil previdenciário |
 | `Dockerfile`, `DEPLOY.md` | Como colocar no ar |
 
 ## Rodar no seu computador
@@ -53,16 +59,19 @@ cd agente
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
-cp .env.example .env               # preencha pelo menos ANTHROPIC_API_KEY
-cp escritorio.example.json escritorio.json   # ajuste para o escritório
+cp .env.example .env               # preencha ANTHROPIC_API_KEY e escolha EMPRESA_CONFIG
+# Exemplos de EMPRESA_CONFIG no .env:
+#   EMPRESA_CONFIG=perfis/energia-solar.example.json
+#   EMPRESA_CONFIG=perfis/odontologia-estetica.example.json
+#   EMPRESA_CONFIG=escritorio.example.json
 
 pytest                             # testes (não chamam a API)
 python simulador.py                # converse com o agente pelo terminal
 ```
 
-No simulador, envie documentos com `/foto caminho.jpg` ou `/pdf caminho.pdf`,
-veja a ficha com `/ficha` e saia com `/sair`. **Cada mensagem no simulador é
-uma chamada paga à API.**
+No simulador, envie mídias com `/foto caminho.jpg`, `/pdf caminho.pdf` ou
+`/audio caminho.ogg`, veja a ficha com `/ficha` e saia com `/sair`. **Cada
+mensagem no simulador é uma chamada paga à API.**
 
 ## Ligar no WhatsApp
 

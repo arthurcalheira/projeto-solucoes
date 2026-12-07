@@ -18,9 +18,12 @@ from .atendimento import Atendimento
 from .avisos import Avisos, ConfigEmail
 from .config import carregar_config
 from .documentos import Arquivo
+from .ficha import schema_para_assuntos
 from .memoria import Memoria
 from .painel import router as painel_router
 from .prompt import montar_prompt_sistema
+from .transcricao import TranscritorAudio
+from .voz import extrair_evento_voz, registrar_ligacao, token_voz_valido
 from .whatsapp import CanalWhatsApp, assinatura_valida, extrair_mensagens
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -31,11 +34,13 @@ log = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     cfg = carregar_config()
     canal = CanalWhatsApp(cfg.whatsapp_token, cfg.whatsapp_phone_number_id, cfg.whatsapp_api_versao)
+    transcritor = TranscritorAudio(cfg.transcricao_api_key, cfg.transcricao_url, cfg.transcricao_modelo)
     agente = AgenteTriagem(
         cliente=anthropic.AsyncAnthropic(),
         modelo=cfg.modelo,
         esforco=cfg.esforco,
         prompt_sistema=montar_prompt_sistema(cfg.escritorio),
+        schema=schema_para_assuntos(cfg.escritorio.assuntos),
     )
     memoria = Memoria(cfg.banco)
     email = ConfigEmail(
@@ -44,18 +49,34 @@ async def lifespan(app: FastAPI):
     avisos = Avisos(cfg.aviso_webhook_url, email, cfg.painel_url)
     app.state.cfg = cfg
     app.state.memoria = memoria
+    app.state.avisos = avisos
     app.state.arquivo = Arquivo(cfg.pasta_documentos, memoria)
     app.state.atendimento = Atendimento(
-        agente, memoria, canal, avisos, cfg.escritorio.horario, app.state.arquivo, cfg.agrupar_segundos
+        agente,
+        memoria,
+        canal,
+        avisos,
+        cfg.escritorio.horario,
+        app.state.arquivo,
+        cfg.agrupar_segundos,
+        transcritor=transcritor.transcrever,
     )
     if not cfg.painel_token:
         log.warning("PAINEL_TOKEN vazio: o painel e a API de casos ficam bloqueados")
-    log.info("Agente pronto: escritório=%s modelo=%s", cfg.escritorio.nome, cfg.modelo)
+    log.info(
+        "Agente pronto: empresa=%s nicho=%s modelo=%s audio=%s voz=%s",
+        cfg.escritorio.nome,
+        cfg.escritorio.nicho,
+        cfg.modelo,
+        "ativo" if transcritor.ativo else "desligado",
+        "ativo" if cfg.voz_webhook_token else "desligado",
+    )
     yield
     await canal.fechar()
+    await transcritor.fechar()
 
 
-app = FastAPI(title="Agente de triagem previdenciária", lifespan=lifespan)
+app = FastAPI(title="Agente de atendimento 24h (WhatsApp + Voz)", lifespan=lifespan)
 app.include_router(painel_router)
 
 
@@ -91,6 +112,22 @@ async def receber_webhook(
     for msg in extrair_mensagens(json.loads(corpo)):
         tarefas.add_task(request.app.state.atendimento.receber, msg)
     return {"ok": True}
+
+
+@app.post("/webhook/voz")
+async def receber_webhook_voz(
+    request: Request,
+    x_voz_token: str | None = Header(default=None),
+) -> dict:
+    """Recebe eventos pós-chamada de Voz IA (Retell, Vapi, ElevenLabs ou payload padrão)."""
+    if not token_voz_valido(x_voz_token, request.app.state.cfg.voz_webhook_token):
+        raise HTTPException(status_code=401, detail="Token de voz inválido")
+    payload = await request.json()
+    ligacao = extrair_evento_voz(payload)
+    if not ligacao:
+        return {"ok": True, "registrada": False}
+    registrada = await registrar_ligacao(request.app.state.memoria, request.app.state.avisos, ligacao)
+    return {"ok": True, "registrada": registrada}
 
 
 def _checar_painel(request: Request, token: str | None) -> None:

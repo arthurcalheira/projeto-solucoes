@@ -6,6 +6,7 @@ import asyncio
 import base64
 import logging
 from collections import defaultdict
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import datetime, time
 from typing import Any, Protocol
@@ -16,9 +17,12 @@ from .avisos import Avisos
 from .config import Horario
 from .documentos import Arquivo
 from .memoria import Memoria
+from .transcricao import limpar_mime
 from .whatsapp import MensagemRecebida, mascarar
 
 log = logging.getLogger(__name__)
+
+TranscritorFn = Callable[[bytes, str], Awaitable[str | None]]
 
 IMAGENS_ACEITAS = {"image/jpeg", "image/png", "image/gif", "image/webp"}
 LIMITE_IMAGEM_BYTES = 5 * 1024 * 1024  # limite da API para cada imagem
@@ -33,11 +37,7 @@ class Canal(Protocol):
 
 
 async def transcrever_audio(conteudo: bytes, mime: str) -> str | None:
-    """Ponto de integração para transcrever áudios (o Claude não recebe áudio).
-
-    Ligue aqui um serviço de transcrição de fala para texto e devolva o texto.
-    Enquanto devolver None, o agente pede gentilmente que a pessoa escreva.
-    """
+    """Fallback quando nenhum serviço de transcrição (TRANSCRICAO_API_KEY) está configurado."""
     return None
 
 
@@ -51,13 +51,13 @@ def mensagem_de_contexto(agora: datetime, horario: Horario, notas_da_equipe: str
     situacao = "dentro" if dentro_do_horario(agora, horario) else "fora"
     texto = (
         f"Agora: {DIAS[agora.weekday()]}, {agora:%d/%m/%Y %H:%M}. "
-        f"O escritório está {situacao} do horário de atendimento."
+        f"A equipe humana está {situacao} do horário de atendimento."
     )
     if notas_da_equipe:
         texto += (
-            "\n\nEnquanto uma pessoa da equipe atendia este contato, a conversa foi esta:\n"
+            "\n\nAconteceu o seguinte com este contato fora do agente (equipe ou ligação telefônica):\n"
             f"{notas_da_equipe}\n"
-            "Continue a partir daqui, sem repetir o que a equipe já resolveu."
+            "Continue a partir daqui, sem repetir o que já foi resolvido."
         )
     return texto
 
@@ -88,6 +88,7 @@ class Atendimento:
         horario: Horario,
         arquivo: Arquivo,
         agrupar_segundos: float = 4.0,
+        transcritor: TranscritorFn | None = None,
     ) -> None:
         self.agente = agente
         self.memoria = memoria
@@ -96,6 +97,7 @@ class Atendimento:
         self.horario = horario
         self.arquivo = arquivo
         self.agrupar_segundos = agrupar_segundos
+        self.transcritor: TranscritorFn = transcritor or transcrever_audio
         self._travas: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
         self._pendentes: dict[str, list[MensagemRecebida]] = defaultdict(list)
         # Espera em andamento por contato (só enquanto ainda está "dormindo").
@@ -139,6 +141,7 @@ class Atendimento:
                     log.exception("Erro ao processar mensagens de %s", mascarar(telefone))
 
     async def _processar(self, telefone: str, lote: list[MensagemRecebida]) -> None:
+        self.memoria.marcar_canal(telefone, "whatsapp", nome_perfil=lote[0].nome_perfil)
         recebidos = [await self._baixar_e_guardar(m) for m in lote]
         for r in recebidos:
             self.memoria.registrar(telefone, "cliente", r.descricao(), r.documento_id, nome_perfil=r.msg.nome_perfil)
@@ -205,7 +208,7 @@ class Atendimento:
             log.exception("Falha ao baixar mídia")
             return Recebido(msg)
         mime = mime or msg.mime
-        documento_id = self.arquivo.salvar(msg.telefone, conteudo, mime, msg.nome_arquivo)
+        documento_id = self.arquivo.salvar(msg.telefone, conteudo, limpar_mime(mime) if mime else "", msg.nome_arquivo)
         return Recebido(msg, conteudo, mime, documento_id)
 
     async def _montar_entrada(self, recebidos: list[Recebido]) -> list[dict[str, Any]]:
@@ -228,18 +231,19 @@ class Atendimento:
         return blocos or [{"type": "text", "text": "[Mensagem vazia]"}]
 
     async def _bloco_de_midia(self, msg: MensagemRecebida, conteudo: bytes, mime: str) -> list[dict[str, Any]]:
-        if mime in IMAGENS_ACEITAS and len(conteudo) <= LIMITE_IMAGEM_BYTES:
+        mime_base = limpar_mime(mime) if mime else ""
+        if mime_base in IMAGENS_ACEITAS and len(conteudo) <= LIMITE_IMAGEM_BYTES:
             dados = base64.standard_b64encode(conteudo).decode()
-            return [{"type": "image", "source": {"type": "base64", "media_type": mime, "data": dados}}]
-        if mime == "application/pdf" and len(conteudo) <= LIMITE_PDF_BYTES:
+            return [{"type": "image", "source": {"type": "base64", "media_type": mime_base, "data": dados}}]
+        if mime_base == "application/pdf" and len(conteudo) <= LIMITE_PDF_BYTES:
             dados = base64.standard_b64encode(conteudo).decode()
-            bloco: dict[str, Any] = {"type": "document", "source": {"type": "base64", "media_type": mime, "data": dados}}
+            bloco: dict[str, Any] = {"type": "document", "source": {"type": "base64", "media_type": mime_base, "data": dados}}
             if msg.nome_arquivo:
                 bloco["title"] = msg.nome_arquivo
             return [bloco]
-        if mime.startswith("audio/"):
-            texto = await transcrever_audio(conteudo, mime)
+        if mime_base.startswith("audio/"):
+            texto = await self.transcritor(conteudo, mime_base)
             if texto:
                 return [{"type": "text", "text": f"[Áudio transcrito] {texto}"}]
             return [{"type": "text", "text": "[A pessoa enviou um áudio, mas a transcrição ainda não está ligada. Peça com gentileza que escreva a mensagem.]"}]
-        return [{"type": "text", "text": f"[A pessoa enviou um arquivo ({mime or 'tipo desconhecido'}) que não dá para ler. O arquivo foi guardado para a equipe. Peça uma foto ou um PDF.]"}]
+        return [{"type": "text", "text": f"[A pessoa enviou um arquivo ({mime_base or 'tipo desconhecido'}) que não dá para ler. O arquivo foi guardado para a equipe. Peça uma foto ou um PDF.]"}]
