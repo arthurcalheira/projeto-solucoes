@@ -13,11 +13,14 @@ MODELO_PROMPT = RAIZ / "prompts" / "sistema.md"
 
 
 def montar_prompt_sistema(escritorio: Escritorio) -> str:
-    texto = MODELO_PROMPT.read_text(encoding="utf-8")
+    caminho_prompt = escritorio.prompt_sistema or MODELO_PROMPT
+    texto = caminho_prompt.read_text(encoding="utf-8")
     trocas = {
         "{{NOME_ESCRITORIO}}": escritorio.nome,
+        "{{NOME_EMPRESA}}": escritorio.nome,
         "{{PRAZO_RETORNO}}": escritorio.prazo_retorno,
         "{{POLITICA_HONORARIOS}}": escritorio.politica_honorarios,
+        "{{POLITICA_VALORES}}": escritorio.politica_honorarios,
         "{{HORARIO}}": escritorio.horario.descricao(),
         "{{GUIA_TRIAGEM}}": escritorio.guia_triagem.read_text(encoding="utf-8").strip(),
     }

@@ -8,7 +8,7 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
-import httpx2 as httpx
+import httpx
 
 log = logging.getLogger(__name__)
 

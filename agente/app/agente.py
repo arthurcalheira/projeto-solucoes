@@ -79,10 +79,12 @@ class AgenteTriagem:
         modelo: str,
         esforco: str,
         prompt_sistema: str,
+        schema: dict[str, Any] | None = None,
     ) -> None:
         self.cliente = cliente
         self.modelo = modelo
         self.esforco = esforco
+        self.schema = schema or SCHEMA
         self.sistema = [
             {"type": "text", "text": prompt_sistema, "cache_control": {"type": "ephemeral"}}
         ]
@@ -109,7 +111,7 @@ class AgenteTriagem:
                 messages=[*historico, msg_usuario, msg_contexto],
                 output_config={
                     "effort": self.esforco,
-                    "format": {"type": "json_schema", "schema": SCHEMA},
+                    "format": {"type": "json_schema", "schema": self.schema},
                 },
                 cache_control={"type": "ephemeral"},
                 **extras,

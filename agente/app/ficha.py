@@ -7,19 +7,46 @@ Se mudar um, mude o outro: tests/test_ficha.py confere que estão iguais.
 
 from __future__ import annotations
 
+import copy
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
 Nivel = Literal["alta", "media", "baixa"]
 
-# Nomes legíveis para o painel e os avisos.
+# Nomes legíveis para o painel e os avisos (cobre advocacia, energia solar, odonto/estética e voz).
 ASSUNTOS = {
-    "aposentadoria": "Aposentadoria", "incapacidade": "Doença ou acidente", "bpc": "BPC/LOAS",
-    "pensao": "Pensão por morte", "negativa": "Negativa do INSS", "outro": "Outro assunto", "": "",
+    # Advocacia previdenciária
+    "aposentadoria": "Aposentadoria",
+    "incapacidade": "Doença ou acidente",
+    "bpc": "BPC/LOAS",
+    "pensao": "Pensão por morte",
+    "negativa": "Negativa do INSS",
+    # Energia solar
+    "solar_residencial": "Solar residencial",
+    "solar_comercial": "Solar comercial (B2B)",
+    "condominio": "Condomínio",
+    "manutencao": "Manutenção / limpeza",
+    # Odontologia e estética
+    "implante": "Implante / Protocolo",
+    "ortodontia": "Ortodontia / Alinhadores",
+    "estetica_dental": "Lentes / Clareamento",
+    "harmonizacao": "Harmonização / Estética",
+    "urgencia": "Dor / Urgência",
+    "remarcacao": "Remarcação",
+    # Gerais / Voz
+    "ligacao_voz": "Ligação (Voz IA)",
+    "outro": "Outro assunto",
+    "": "",
 }
-CASO_DE = {"proprio": "Próprio", "familiar": "Familiar", "": ""}
+CASO_DE = {"proprio": "Próprio", "familiar": "Familiar", "empresa": "Empresa / CNPJ", "": ""}
 Acao = Literal["continuar", "humano", "concluido"]
+
+
+def rotulo_assunto(codigo: str) -> str:
+    if not codigo:
+        return ""
+    return ASSUNTOS.get(codigo, codigo.replace("_", " ").capitalize())
 
 
 class _Base(BaseModel):
@@ -38,8 +65,8 @@ class Sinal(_Base):
 
 class Ficha(_Base):
     nome: str
-    caso_de: Literal["proprio", "familiar", ""]
-    assunto: Literal["aposentadoria", "incapacidade", "bpc", "pensao", "negativa", "outro", ""]
+    caso_de: Literal["proprio", "familiar", "empresa", ""]
+    assunto: str
     beneficio_negado: str
     cidade_uf: str
     respostas: list[Resposta]
@@ -83,11 +110,8 @@ SCHEMA: dict = _objeto({
     "motivo_humano": _TEXTO,
     "ficha": _objeto({
         "nome": _TEXTO,
-        "caso_de": {"type": "string", "enum": ["proprio", "familiar", ""]},
-        "assunto": {
-            "type": "string",
-            "enum": ["aposentadoria", "incapacidade", "bpc", "pensao", "negativa", "outro", ""],
-        },
+        "caso_de": {"type": "string", "enum": ["proprio", "familiar", "empresa", ""]},
+        "assunto": _TEXTO,
         "beneficio_negado": _TEXTO,
         "cidade_uf": _TEXTO,
         "respostas": {"type": "array", "items": _objeto({"pergunta": _TEXTO, "resposta": _TEXTO})},
@@ -104,3 +128,13 @@ SCHEMA: dict = _objeto({
         "resumo_para_advogado": _TEXTO,
     }),
 })
+
+
+def schema_para_assuntos(assuntos: tuple[str, ...] | list[str]) -> dict:
+    """Restringe o enum de ficha.assunto aos códigos configurados pelo nicho."""
+    if not assuntos:
+        return SCHEMA
+    copia = copy.deepcopy(SCHEMA)
+    lista = list(dict.fromkeys([*assuntos, ""]))
+    copia["properties"]["ficha"]["properties"]["assunto"] = {"type": "string", "enum": lista}
+    return copia

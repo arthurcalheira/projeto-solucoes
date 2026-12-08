@@ -1,7 +1,7 @@
 import asyncio
 
 import anthropic
-import httpx2 as httpx
+import httpx
 from anthropic.types.beta import BetaTextBlock, BetaThinkingBlock
 
 from app.agente import AgenteTriagem, conteudo_para_historico

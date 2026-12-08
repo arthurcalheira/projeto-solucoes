@@ -1,0 +1,25 @@
+{
+  "nome": "Clínica Modelo Odonto & Estética",
+  "nicho": "odontologia_estetica",
+  "titulo_painel": "Painel da recepção · Clínica",
+  "rotulo_resumo": "Resumo para a recepção e especialista",
+  "prazo_retorno": "o próximo horário de abertura da clínica (08h00)",
+  "politica_valores": "pelas normas do conselho e porque cada plano depende da avaliação individual, o valor exato é informado na avaliação presencial com o especialista (com opções de parcelamento).",
+  "horario": {
+    "dias": [0, 1, 2, 3, 4],
+    "inicio": "08:00",
+    "fim": "18:00",
+    "fuso": "America/Sao_Paulo"
+  },
+  "prompt_sistema": "prompts/odontologia-estetica.md",
+  "guia_triagem": "guias/odontologia-estetica.md",
+  "assuntos": [
+    "implante",
+    "ortodontia",
+    "estetica_dental",
+    "harmonizacao",
+    "urgencia",
+    "remarcacao",
+    "outro"
+  ]
+}

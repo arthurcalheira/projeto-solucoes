@@ -30,6 +30,11 @@ class Escritorio:
     politica_honorarios: str
     horario: Horario
     guia_triagem: Path
+    nicho: str = "previdenciario"
+    prompt_sistema: Path | None = None
+    assuntos: tuple[str, ...] = ()
+    titulo_painel: str = "Painel do escritório"
+    rotulo_resumo: str = "Resumo para o advogado"
 
 
 @dataclass(frozen=True)
@@ -54,22 +59,39 @@ class Config:
     aviso_email_para: tuple[str, ...]
     pasta_documentos: Path
     agrupar_segundos: float
+    transcricao_api_key: str = ""
+    transcricao_url: str = "https://api.groq.com/openai/v1/audio/transcriptions"
+    transcricao_modelo: str = "whisper-large-v3-turbo"
+    voz_webhook_token: str = ""
+
+
+def _resolver_arquivo(valor: str, base_config: Path) -> Path:
+    caminho = Path(valor)
+    if caminho.is_absolute():
+        return caminho
+    # Relativo ao arquivo da empresa; se não achar, relativo à pasta do agente.
+    perto = (base_config.parent / caminho).resolve()
+    return perto if perto.exists() else (RAIZ / caminho).resolve()
 
 
 def carregar_escritorio(caminho: Path) -> Escritorio:
     dados = json.loads(caminho.read_text(encoding="utf-8"))
     h = dados["horario"]
-    guia = Path(dados["guia_triagem"])
-    if not guia.is_absolute():
-        # Relativo ao arquivo do escritório; se não achar, relativo à pasta do agente.
-        perto = (caminho.parent / guia).resolve()
-        guia = perto if perto.exists() else (RAIZ / guia).resolve()
+    guia = _resolver_arquivo(dados["guia_triagem"], caminho)
+    prompt = _resolver_arquivo(dados["prompt_sistema"], caminho) if dados.get("prompt_sistema") else None
+    politica = dados.get("politica_honorarios") or dados.get("politica_valores", "")
+    assuntos = tuple(dados.get("assuntos", ()))
     return Escritorio(
         nome=dados["nome"],
         prazo_retorno=dados["prazo_retorno"],
-        politica_honorarios=dados["politica_honorarios"],
+        politica_honorarios=politica,
         horario=Horario(tuple(h["dias"]), h["inicio"], h["fim"], h["fuso"]),
         guia_triagem=guia,
+        nicho=dados.get("nicho", "previdenciario"),
+        prompt_sistema=prompt,
+        assuntos=assuntos,
+        titulo_painel=dados.get("titulo_painel", "Painel do escritório"),
+        rotulo_resumo=dados.get("rotulo_resumo", "Resumo para o advogado"),
     )
 
 
@@ -79,7 +101,8 @@ def carregar_config() -> Config:
     load_dotenv(RAIZ / ".env")
     env = os.environ.get
 
-    caminho_escritorio = Path(env("ESCRITORIO_CONFIG", "escritorio.json"))
+    config_arquivo = env("EMPRESA_CONFIG") or env("ESCRITORIO_CONFIG") or "escritorio.json"
+    caminho_escritorio = Path(config_arquivo)
     if not caminho_escritorio.is_absolute():
         caminho_escritorio = RAIZ / caminho_escritorio
     if not caminho_escritorio.exists():
@@ -110,4 +133,8 @@ def carregar_config() -> Config:
         aviso_email_para=tuple(e.strip() for e in env("AVISO_EMAIL_PARA", "").split(",") if e.strip()),
         pasta_documentos=caminho("PASTA_DOCUMENTOS", "dados/documentos"),
         agrupar_segundos=float(env("AGRUPAR_SEGUNDOS", "4")),
+        transcricao_api_key=env("TRANSCRICAO_API_KEY", ""),
+        transcricao_url=env("TRANSCRICAO_URL", "https://api.groq.com/openai/v1/audio/transcriptions"),
+        transcricao_modelo=env("TRANSCRICAO_MODELO", "whisper-large-v3-turbo"),
+        voz_webhook_token=env("VOZ_WEBHOOK_TOKEN", ""),
     )

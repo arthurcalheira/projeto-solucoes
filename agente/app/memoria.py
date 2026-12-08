@@ -21,12 +21,14 @@ from typing import Any, Literal
 from .ficha import Ficha
 
 Status = Literal["bot", "humano", "concluido"]
-Autor = Literal["cliente", "agente", "equipe"]
+Autor = Literal["cliente", "agente", "equipe", "voz"]
+CanalContato = Literal["whatsapp", "voz", "whatsapp+voz"]
 
 _ESQUEMA = """
 CREATE TABLE IF NOT EXISTS conversas (
     telefone           TEXT PRIMARY KEY,
     nome_perfil        TEXT NOT NULL DEFAULT '',
+    canal              TEXT NOT NULL DEFAULT 'whatsapp',
     status             TEXT NOT NULL DEFAULT 'bot',
     motivo_humano      TEXT NOT NULL DEFAULT '',
     ficha              TEXT,
@@ -70,25 +72,45 @@ def agora_utc() -> str:
 
 class Memoria:
     def __init__(self, caminho: Path | str) -> None:
-        if caminho != ":memory:":
+        em_disco = caminho != ":memory:"
+        if em_disco:
             Path(caminho).parent.mkdir(parents=True, exist_ok=True)
         self._db = sqlite3.connect(str(caminho), check_same_thread=False)
         self._db.row_factory = sqlite3.Row
         self._trava = threading.Lock()
         with self._trava:
+            if em_disco:
+                self._db.execute("PRAGMA journal_mode=WAL")
+                self._db.execute("PRAGMA busy_timeout=5000")
             self._db.executescript(_ESQUEMA)
+            colunas = {l["name"] for l in self._db.execute("PRAGMA table_info(conversas)").fetchall()}
+            if "canal" not in colunas:
+                self._db.execute("ALTER TABLE conversas ADD COLUMN canal TEXT NOT NULL DEFAULT 'whatsapp'")
 
-    def _garantir_conversa(self, telefone: str, nome_perfil: str = "") -> None:
+    def _garantir_conversa(self, telefone: str, nome_perfil: str = "", canal: str = "whatsapp") -> None:
         agora = agora_utc()
         self._db.execute(
-            "INSERT OR IGNORE INTO conversas (telefone, nome_perfil, criado_em, atualizado_em) VALUES (?, ?, ?, ?)",
-            (telefone, nome_perfil, agora, agora),
+            "INSERT OR IGNORE INTO conversas (telefone, nome_perfil, canal, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?)",
+            (telefone, nome_perfil, canal, agora, agora),
         )
         if nome_perfil:
             self._db.execute(
                 "UPDATE conversas SET nome_perfil = ? WHERE telefone = ? AND nome_perfil = ''",
                 (nome_perfil, telefone),
             )
+
+    def marcar_canal(self, telefone: str, canal: Literal["whatsapp", "voz"], nome_perfil: str = "") -> None:
+        """Registra o canal de entrada do contato, combinando para 'whatsapp+voz' quando usa os dois."""
+        with self._trava, self._db:
+            self._garantir_conversa(telefone, nome_perfil, canal=canal)
+            linha = self._db.execute("SELECT canal FROM conversas WHERE telefone = ?", (telefone,)).fetchone()
+            atual = linha["canal"] if linha else canal
+            if atual != canal and atual != "whatsapp+voz":
+                novo = "whatsapp+voz"
+                self._db.execute(
+                    "UPDATE conversas SET canal = ?, atualizado_em = ? WHERE telefone = ?",
+                    (novo, agora_utc(), telefone),
+                )
 
     def _um(self, sql: str, *args: Any) -> sqlite3.Row | None:
         with self._trava:
@@ -213,7 +235,7 @@ class Memoria:
 
     def caso(self, telefone: str) -> dict[str, Any] | None:
         linha = self._um(
-            "SELECT telefone, nome_perfil, status, motivo_humano, ficha, ultima_do_cliente, criado_em, atualizado_em "
+            "SELECT telefone, nome_perfil, canal, status, motivo_humano, ficha, ultima_do_cliente, criado_em, atualizado_em "
             "FROM conversas WHERE telefone = ?",
             telefone,
         )

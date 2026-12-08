@@ -6,22 +6,24 @@
 
 ## Onde estamos, em uma frase
 
-O código do agente de WhatsApp está pronto (33 testes passando) e a **frente
-comercial e de prospecção foi refeita do zero** com foco na **Região
-Metropolitana de Salvador (RMS/BA)**, testando **3 nichos de alto ticket** em
-um Sprint de 14 dias via WhatsApp 1 a 1. Ainda não foi testado com a API do
-Claude nem com clientes reais.
+O agente agora é **multi-nicho** (perfis prontos para **Energia Solar**,
+**Odontologia/Estética** e **Advocacia Previdenciária**), com **transcrição de
+áudio no WhatsApp**, **webhook de Voz IA (`/webhook/voz`)** integrado ao painel,
+**44 testes passando** e **build Docker validado** nos 3 perfis; e a frente
+comercial/prospecção na **RMS/BA** está pronta com 3 demos públicas na Vercel e
+17 e-mails frios personalizados. Falta apenas testar com chaves reais de API e
+fechar os primeiros pilotos.
 
 ## Decisões tomadas
 
 | Decisão | Escolha | Onde está |
 |---|---|---|
 | Nichos do Sprint comercial (RMS/BA) | **3 frentes em paralelo** (priorizando quem já paga equipe mensal de atendimento): **1º Clínicas odonto/estética**, **2º Integradoras de energia solar**, **3º Escritórios de advocacia** | [`03-comercial/oferta-e-escada.md`](03-comercial/oferta-e-escada.md) |
-| Região e canal de ataque | **Salvador, Lauro de Freitas, Camaçari e Candeias (RMS/BA)** via **WhatsApp 1 a 1 personalizado** | [`07-prospeccao/playbook-prospeccao-rms.md`](07-prospeccao/playbook-prospeccao-rms.md) |
+| Região e canal de ataque | **Salvador, Lauro de Freitas, Camaçari e Candeias (RMS/BA)** via **e-mail frio 1 a 1 + WhatsApp 1 a 1** | [`07-prospeccao/playbook-prospeccao-rms.md`](07-prospeccao/playbook-prospeccao-rms.md) |
 | Oferta de entrada + Voz | **Piloto pago de 30 dias (R$ 1.000–1.500)** de atendimento no WhatsApp (texto, fotos/PDFs e áudio) + **upgrade para atendimento telefônico por voz com IA** | [`03-comercial/oferta-e-escada.md`](03-comercial/oferta-e-escada.md) |
 | Marca | Pausada por enquanto (abordagem em primeira pessoa até validar os primeiros pilotos) | [`00-estrategia/marca.md`](00-estrategia/marca.md) |
 | Modelo do agente | **Claude Haiku 5.5, esforço `high`** (~US$ 0,01 por triagem, estimativa). Comparar com o Opus 5.5 nas conversas de teste | [`agente/README.md`](agente/README.md) |
-| Linguagem do agente | Python + FastAPI + SDK `anthropic` | [`agente/`](agente/) |
+| Linguagem do agente | Python + FastAPI + SDK `anthropic` + SQLite WAL + Whisper/Groq + Webhook Voz IA | [`agente/`](agente/) |
 | Assinatura do Claude para os sócios | **Plano Team, 2 assentos Standard**. Nunca compartilhar uma conta (proibido pelos termos) | [`00-estrategia/ferramentas-e-workflow.md`](00-estrategia/ferramentas-e-workflow.md) |
 | Chave da API | Criada em `platform.claude.com/settings/keys`, **sempre com workspace**. Pessoal para testes; de **conta de serviço** em produção | seção "Chave da API" abaixo |
 
@@ -31,13 +33,14 @@ Claude nem com clientes reais.
 |---|---|---|
 | Estratégia e catálogo base | Pronto (material anterior preservado em `_arquivo/` onde foi substituído) | `00-estrategia/`, `01-catalogo/` |
 | Kit comercial RMS/BA (oferta WhatsApp + Voz, diagnóstico, proposta 1 pág., objeções) | **Novo e pronto** para os 3 nichos | `03-comercial/` |
-| Playbook + 30 prospects reais na RMS/BA + scripts WhatsApp 1 a 1 + CRM | **Novo e pronto** (Onda 1 Top 12 + Onda 2 com 18 alvos; nenhuma mensagem enviada ainda) | `07-prospeccao/` |
+| Playbook + 31 prospects reais na RMS/BA + 17 e-mails frios + scripts WhatsApp + CRM | **Pronto** (onda de e-mails iniciada em paralelo pelo Gmail) | `07-prospeccao/` |
 | Material anterior de prospecção nacional (68 escritórios previdenciários) | Arquivado (disponível para consulta) | `03-comercial/_arquivo/`, `07-prospeccao/_arquivo/` |
 | Guia de triagem previdenciária | Pronto, **falta revisão de um advogado previdenciário** | `02-verticais/advocacia/previdenciario/triagem-por-beneficio.md` |
-| Demos clicáveis (Advocacia, Odonto/Estética e Energia Solar) | **Todas as 3 prontas** (com simulação completa + painel em tempo real) | `demo/triagem-previdenciaria.html`, `demo/triagem-odontologia.html`, `demo/triagem-energia-solar.html` |
-| Agente (WhatsApp + Claude + painel + avisos por e-mail + documentos) | Pronto no código, 33 testes passando **sem chamar a API** | `agente/` |
-| Conversas de teste (20 cenários) | Prontas, **nunca rodadas** | `agente/avaliacao/` |
-| Deploy (Docker) | Escrito, **build não testado** | `agente/Dockerfile`, `agente/DEPLOY.md` |
+| Demos clicáveis (Advocacia, Odonto/Estética e Energia Solar) | **Publicadas na Vercel** (`https://demos-atendimento-ba.vercel.app`) | `demo/` |
+| Agente multi-nicho (WhatsApp + Áudio Whisper/Groq + Webhook Voz IA + painel + SQLite WAL) | **Pronto no código**, **44 testes passando** sem chamar API | `agente/` |
+| Perfis prontos por nicho | **3 perfis** (Energia Solar, Odontologia/Estética, Previdenciário) | `agente/perfis/`, `agente/prompts/`, `agente/guias/` |
+| Conversas de teste (20 cenários previdenciários) | Prontas, **nunca rodadas contra API real** | `agente/avaliacao/` |
+| Deploy (Docker) | **Build e smoke test validados nos 3 perfis** | `agente/Dockerfile`, `agente/DEPLOY.md`, `agente/VOZ.md` |
 | Checklist do piloto e rascunho de contrato | Prontos; o contrato **precisa de revisão jurídica** | `04-entrega/checklist-piloto-prev01.md`, `05-compliance/contrato-piloto-rascunho.md` |
 
 ## Links
@@ -52,30 +55,32 @@ Claude nem com clientes reais.
 
 ### Vendas e prospecção — RMS/BA (prioridade)
 1. [x] Criar e publicar na Vercel as 3 demos clicáveis (`https://demos-atendimento-ba.vercel.app`)
-2. [ ] Abrir nova conversa com o **Gmail conectado** e disparar/criar os rascunhos de [`07-prospeccao/onda-emails-rms.md`](07-prospeccao/onda-emails-rms.md) (Bloco 1: 9 de Energia Solar hoje; Bloco 2+3: 8 amanhã)
-3. [ ] Configurar `/schedule` na nova conversa para monitorar respostas dos e-mails 2x por dia útil e preparar respostas com o link da demo do nicho
-4. [ ] Enviar as mensagens da **Onda 1 no WhatsApp** ([`07-prospeccao/mensagens-whatsapp.md`](07-prospeccao/mensagens-whatsapp.md)) 24–48h após os e-mails (e para as clínicas que só têm WhatsApp), anotando tempo de resposta no [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
-5. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
-6. [ ] Avançar para a **Onda 2** e ao final do Dia 14 dobrar a aposta no nicho vencedor
+2. [ ] Enviar e monitorar respostas dos 17 e-mails frios ([`07-prospeccao/onda-emails-rms.md`](07-prospeccao/onda-emails-rms.md))
+3. [ ] Enviar as mensagens da **Onda 1 no WhatsApp** ([`07-prospeccao/mensagens-whatsapp.md`](07-prospeccao/mensagens-whatsapp.md)) 24–48h após os e-mails (e para as clínicas que só têm WhatsApp), anotando tempo de resposta no [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
+4. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
+5. [ ] Avançar para a **Onda 2** e ao final do Dia 14 dobrar a aposta no nicho vencedor
 
 ### Agente e Voz (técnico)
-1. [ ] Criar a chave da API e colocar créditos no Console
-2. [ ] Ligar transcrição de áudio em `transcrever_audio()` (`agente/app/atendimento.py`) para cobrir áudio no WhatsApp já no piloto
-3. [ ] Rodar `python simulador.py` e `python -m avaliacao.rodar` dentro de `agente/`
-4. [ ] Escolher a hospedagem e seguir o `agente/DEPLOY.md` (testar o build do Docker)
-5. [ ] Definir a stack de **atendimento telefônico por voz com IA** (ex.: Retell/Vapi/ElevenLabs + número BR) para ofertar como upgrade após o piloto de WhatsApp
+1. [x] Refatorar agente para multi-nicho com perfis prontos (Energia Solar, Odontologia/Estética, Previdenciário)
+2. [x] Ligar transcrição de áudio do WhatsApp (`agente/app/transcricao.py`, Groq/OpenAI Whisper)
+3. [x] Criar webhook de Voz IA (`POST /webhook/voz`, Retell/Vapi/ElevenLabs + guia `agente/VOZ.md`) e unificar canal no painel
+4. [x] Ativar SQLite WAL + declarar `httpx` + validar build e smoke test Docker nos 3 perfis
+5. [ ] Criar `ANTHROPIC_API_KEY` (com workspace) e `TRANSCRICAO_API_KEY` (Groq/OpenAI) no `.env` e rodar `python simulador.py` testando PDF real de conta Coelba e áudio
+6. [ ] Subir o container no provedor escolhido (Railway / Render / Fly.io) seguindo `agente/DEPLOY.md`
+7. [ ] Configurar número BR na plataforma de Voz IA (Retell/Vapi/ElevenLabs) apontando para `POST /webhook/voz` quando fechar o primeiro upgrade de Voz
 
-### Se um escritório fechar
-Prometa o início do piloto para **2 a 3 semanas**. Siga o
-`04-entrega/checklist-piloto-prev01.md` e peça os dados da Meta no mesmo
-dia.
+### Se um cliente fechar
+Prometa o início do piloto para **10 a 15 dias úteis** (2 a 3 semanas). Siga o
+`04-entrega/checklist-piloto-prev01.md` (adaptando para o nicho) e peça os
+dados da Meta no mesmo dia.
 
 ## Informações importantes para lembrar
 
 ### Regras do agente (inegociáveis)
-Nunca diz se a pessoa tem direito, nunca promete resultado nem valor, nunca
-pede senha do gov.br, passa para uma pessoa quando precisa. Quem analisa é
-sempre o advogado. Mais detalhes no `CLAUDE.md`.
+- **Advocacia:** nunca diz se a pessoa tem direito, nunca promete resultado nem valor, nunca pede senha do gov.br.
+- **Odontologia/Estética:** nunca dá diagnóstico clínico, nunca medica, nunca promete resultado estético nem divulga tabela proibida pelo CFO/CFM.
+- **Energia Solar:** nunca fecha preço final nem promete economia garantida sem validação da engenharia.
+- Em qualquer nicho: passa para uma pessoa quando precisa.
 
 ### Chave da API
 - Console: `platform.claude.com/settings/keys` → **Create key**.
@@ -95,21 +100,18 @@ sempre o advogado. Mais detalhes no `CLAUDE.md`.
   disso, só com modelo aprovado pela Meta.
 
 ### O que o agente ainda não faz
-- **Áudio:** pede para a pessoa escrever.
-- **Lembrete automático de documentos.**
+- **Lembrete automático de documentos/consultas** (exige template aprovado pela Meta).
 - **Cópia dos documentos para o Drive:** hoje eles abrem pelo painel.
-- **Roteiro detalhado de trabalhista e consumidor:** existe só na demo. No
-  agente real, essas áreas passam para uma pessoa.
+- **Roteiro detalhado de trabalhista e consumidor:** existe na demo; no agente real, falta criar os guias específicos se fecharmos escritório generalista.
 
 ### Rodar o agente no computador (resumo)
-Instalar Python e VS Code, baixar o ZIP da branch, criar o `agente/.env`
-com a chave e, no terminal do VS Code:
-- **Mac:** `cd agente`, `python3 -m venv .venv`, `source .venv/bin/activate`, `pip install -r requirements.txt`, `python simulador.py`
-- **Windows:** `cd agente`, `py -m venv .venv`, `.venv\Scripts\Activate.ps1`, `pip install -r requirements.txt`, `python simulador.py`
+Instalar Python e VS Code, criar o `agente/.env` com a chave e escolher `EMPRESA_CONFIG`:
+- **Mac/Linux:** `cd agente`, `python3 -m venv .venv`, `source .venv/bin/activate`, `pip install -r requirements-dev.txt`, `python simulador.py`
+- **Windows:** `cd agente`, `py -m venv .venv`, `.venv\Scripts\Activate.ps1`, `pip install -r requirements-dev.txt`, `python simulador.py`
 
 ## Histórico
 
 | Data | O que aconteceu |
 |---|---|
 | 27–28/10/2026 | Primeira sessão: estrutura do projeto, escolha do nicho e do produto, demo, pesquisa de mercado, prospecção de 68 escritórios, mensagens de abordagem, sugestão de nome, agente completo no código (painel, avisos, documentos, deploy, conversas de teste), checklist do piloto e rascunho de contrato |
-| 07/12/2026 | Retomada do projeto: reconstrução completa da frente comercial e de prospecção na RMS/BA (3 nichos: Odonto/Estética, Energia Solar e Advocacia), inclusão da escada WhatsApp + Voz/Telefone com Piloto Pago de 30 dias, 30 novos alvos locais com scripts 1 a 1 e arquivamento da versão anterior |
+| 07/12/2026 | Retomada do projeto: reconstrução completa da frente comercial e de prospecção na RMS/BA (3 nichos: Odonto/Estética, Energia Solar e Advocacia), 3 demos publicadas na Vercel, 17 e-mails frios personalizados e evolução técnica do agente para multi-nicho + transcrição de áudio (Whisper/Groq) + webhook de Voz IA (`/webhook/voz`) + SQLite WAL + build/smoke test Docker validado (44 testes passando) |
