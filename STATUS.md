@@ -1,8 +1,8 @@
 # Status do projeto
 
-> **Leia isto primeiro ao retomar o trabalho.** Atualizado em 07/12/2026, na
-> retomada da frente comercial e de prospecção na RMS/BA. Atualize a cada sessão
-> (decisões novas, o que mudou, próximos passos).
+> **Leia isto primeiro ao retomar o trabalho.** Atualizado em 08/12/2026, após o
+> disparo do Lote 1 no WhatsApp e a expansão do Lote 3 (Odonto/Estética). Atualize
+> a cada sessão (decisões novas, o que mudou, próximos passos).
 
 ## Onde estamos, em uma frase
 
@@ -10,9 +10,9 @@ O agente agora é **multi-nicho** (perfis prontos para **Energia Solar**,
 **Odontologia/Estética** e **Advocacia Previdenciária**), com **transcrição de
 áudio no WhatsApp**, **webhook de Voz IA (`/webhook/voz`)** integrado ao painel,
 **44 testes passando** e **build Docker validado** nos 3 perfis; e a frente
-comercial/prospecção na **RMS/BA** está pronta com 3 demos públicas na Vercel e
-17 e-mails frios personalizados. Falta apenas testar com chaves reais de API e
-fechar os primeiros pilotos.
+comercial/prospecção na **RMS/BA** está em execução com 3 demos públicas na
+Vercel, **17 e-mails frios**, **Lote 1 (9 mensagens WhatsApp) enviado em 08/12**,
+**Lote 2 (13 duplo-toques pós-e-mail)** e **Lote 3 (+10 novas clínicas Odonto/Estética + 2 números verificados = 12 alvos)** prontos no CRM (41 alvos ao todo).
 
 ## Decisões tomadas
 
@@ -33,7 +33,7 @@ fechar os primeiros pilotos.
 |---|---|---|
 | Estratégia e catálogo base | Pronto (material anterior preservado em `_arquivo/` onde foi substituído) | `00-estrategia/`, `01-catalogo/` |
 | Kit comercial RMS/BA (oferta WhatsApp + Voz, diagnóstico, proposta 1 pág., objeções) | **Novo e pronto** para os 3 nichos | `03-comercial/` |
-| Playbook + 31 prospects reais na RMS/BA + 17 e-mails frios + scripts WhatsApp + CRM | **Pronto** (onda de e-mails iniciada em paralelo pelo Gmail) | `07-prospeccao/` |
+| Playbook + 41 prospects reais na RMS/BA + 17 e-mails frios + 34 scripts WhatsApp + CRM | **Em execução** (Lote 1 WhatsApp enviado em 08/12; Lotes 2 e 3 prontos) | `07-prospeccao/` |
 | Material anterior de prospecção nacional (68 escritórios previdenciários) | Arquivado (disponível para consulta) | `03-comercial/_arquivo/`, `07-prospeccao/_arquivo/` |
 | Guia de triagem previdenciária | Pronto, **falta revisão de um advogado previdenciário** | `02-verticais/advocacia/previdenciario/triagem-por-beneficio.md` |
 | Demos clicáveis (Advocacia, Odonto/Estética e Energia Solar) | **Publicadas na Vercel** (`https://demos-atendimento-ba.vercel.app`) | `demo/` |
@@ -55,10 +55,10 @@ fechar os primeiros pilotos.
 
 ### Vendas e prospecção — RMS/BA (prioridade)
 1. [x] Criar e publicar na Vercel as 3 demos clicáveis (`https://demos-atendimento-ba.vercel.app`)
-2. [ ] Enviar e monitorar respostas dos 17 e-mails frios ([`07-prospeccao/onda-emails-rms.md`](07-prospeccao/onda-emails-rms.md))
-3. [ ] Enviar as mensagens da **Onda 1 no WhatsApp** ([`07-prospeccao/mensagens-whatsapp.md`](07-prospeccao/mensagens-whatsapp.md)) 24–48h após os e-mails (e para as clínicas que só têm WhatsApp), anotando tempo de resposta no [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
-4. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
-5. [ ] Avançar para a **Onda 2** e ao final do Dia 14 dobrar a aposta no nicho vencedor
+2. [x] Enviar **Lote 1 no WhatsApp** (9 empresas sem e-mail, enviado em 08/12/2026) e atualizar [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
+3. [ ] Enviar **Lote 2 no WhatsApp** (13 empresas pós-e-mail em 24–48h para quem não respondeu ao e-mail) e monitorar respostas dos 17 e-mails ([`07-prospeccao/onda-emails-rms.md`](07-prospeccao/onda-emails-rms.md))
+4. [ ] Disparar **Lote 3 no WhatsApp** (12 clínicas Odonto/Estética verificadas na RMS/BA — 6 por dia útil) e follow-up único do Lote 1 em 11/12
+5. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
 
 ### Agente e Voz (técnico)
 1. [x] Refatorar agente para multi-nicho com perfis prontos (Energia Solar, Odontologia/Estética, Previdenciário)
@@ -115,3 +115,4 @@ Instalar Python e VS Code, criar o `agente/.env` com a chave e escolher `EMPRESA
 |---|---|
 | 27–28/10/2026 | Primeira sessão: estrutura do projeto, escolha do nicho e do produto, demo, pesquisa de mercado, prospecção de 68 escritórios, mensagens de abordagem, sugestão de nome, agente completo no código (painel, avisos, documentos, deploy, conversas de teste), checklist do piloto e rascunho de contrato |
 | 07/12/2026 | Retomada do projeto: reconstrução completa da frente comercial e de prospecção na RMS/BA (3 nichos: Odonto/Estética, Energia Solar e Advocacia), 3 demos publicadas na Vercel, 17 e-mails frios personalizados e evolução técnica do agente para multi-nicho + transcrição de áudio (Whisper/Groq) + webhook de Voz IA (`/webhook/voz`) + SQLite WAL + build/smoke test Docker validado (44 testes passando) |
+| 08/12/2026 | Refinamento dos scripts de WhatsApp (PR #4), disparo concluído do **Lote 1 (9 empresas sem e-mail)** marcado como `contatado` no `prospects.csv`, liberação do **Lote 2 (13 duplo-toques pós-e-mail)** e expansão do **Lote 3 (+10 novas clínicas Odonto/Estética + 2 números verificados nos sites oficiais = 12 alvos prontos)**, elevando o CRM para 41 empresas na RMS/BA |
