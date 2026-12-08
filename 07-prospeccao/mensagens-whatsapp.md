@@ -1,15 +1,15 @@
-# Prospecção 1 a 1 no WhatsApp — RMS / Bahia (22 alvos com número pronto)
+# Prospecção 1 a 1 no WhatsApp — RMS / Bahia (34 alvos com número pronto)
 
 > **Regras de ouro para alta conversão no WhatsApp:**
 > 1. **Curto de verdade:** cada 1ª mensagem tem ~50–65 palavras (lê inteira no celular sem rolar).
 > 2. **Zero link na 1ª mensagem:** só pede permissão para mandar a demonstração de 90 segundos.
 > 3. **Envio 1 a 1 (sem disparo em massa):** mande **5 a 9 por dia útil** (terça a quinta, 9h–11h ou 14h–16h), usando seu WhatsApp Business com foto profissional e nome real (**Arthur Calheira**).
 > 4. **Meça o tempo de resposta:** anote no [`prospects.csv`](prospects.csv) quantos minutos/horas cada empresa levou para te responder — esse número é seu melhor argumento na reunião.
-> 5. **Duplo toque inteligente:** hoje atacamos o **Lote 1** (quem **não** recebeu e-mail); 24–48h após os e-mails, mandamos o **Lote 2** mencionando o e-mail enviado.
+> 5. **Duplo toque inteligente:** atacamos em 3 ondas — **Lote 1** (9 empresas sem e-mail, enviado em 08/12), **Lote 2** (13 empresas 24–48h após o e-mail) e **Lote 3** (12 clínicas Odonto/Estética na RMS/BA com WhatsApp verificado).
 
 ---
 
-## Lote 1 — Mandar HOJE (9 empresas sem e-mail · foco Odonto/Estética + alto volume)
+## Lote 1 — ✅ Enviado em 08/12/2026 (9 empresas sem e-mail · foco Odonto/Estética + alto volume)
 
 ### 1. HOE — Hospital Odontológico Especializado (Pituba / Sh. Paralela)
 - **WhatsApp:** `(71) 99296-0598` *(Unidade Paralela: `(71) 99260-0001`)* · [Abrir no WhatsApp](https://wa.me/5571992960598)
@@ -236,6 +236,168 @@ Posso mandar a simulação de 90s por aqui mesmo? Agradeço se puder encaminhar 
 Olá, equipe da Carvalho e Santa Ana! Sou Arthur Calheira, aqui de Salvador. Mandei um e-mail ontem sobre triagem previdenciária 24h no WhatsApp e por telefone, lendo documentos e entregando a ficha priorizada ao advogado.
 
 Posso mandar uma simulação de 90s por aqui? Se puder repassar ao responsável, agradeço!
+```
+
+---
+
+## Lote 3 — Expansão Odonto/Estética na RMS/BA (12 clínicas com WhatsApp verificado)
+
+> **Cadência sugerida:** mandar **6 por dia útil** (2 dias) para proteger o número. São 10 clínicas novas + 2 clínicas da Onda 2 cujos números acabamos de confirmar nos sites oficiais (Clínica LA e Clínica Dentare).
+
+### 23. Clínica LA — Dra. Larissa Araújo (Pituba Parque Center, Salvador)
+- **WhatsApp:** `(71) 98780-3929` · [Abrir no WhatsApp](https://wa.me/5571987803929)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto#estetica`
+```text
+Olá, equipe da Clínica LA! Sou Arthur Calheira, aqui de Salvador.
+
+Vi o trabalho da Dra. Larissa em harmonização facial no Pituba Parque Center (seg–sex até 17h30). Muita paciente pesquisa botox, preenchimento ou bioestimulador à noite e esfria até o dia seguinte.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural, sem botões) dentro das regras do CFM/CFO que acolhe, pré-reserva a avaliação e confirma horários — sem precisar contratar mais gente.
+
+Posso mandar uma simulação de 90s? Se puder encaminhar à gestão, agradeço!
+```
+
+### 24. Clínica Dentare (Vilas do Atlântico, Lauro de Freitas)
+- **WhatsApp:** `(71) 99654-3550` *(Recepção: `(71) 99212-0622`)* · [Abrir no WhatsApp](https://wa.me/5571996543550)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da Clínica Dentare! Sou Arthur Calheira, aqui da RMS.
+
+Vi o trabalho de vocês em implantes e Invisalign aí em Vilas do Atlântico (+210 avaliações 5 estrelas). Quando o paciente chama fora das 8h–18h ou enquanto a recepção está no balcão, demorar para responder faz perder avaliação de alto valor.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural) dentro das regras do CFO que qualifica, pré-reserva a avaliação e reduz faltas — sem precisar aumentar a equipe.
+
+Posso mandar uma simulação de 90s? Se puder repassar ao Dr. Paulo ou Dra. Thalita, agradeço!
+```
+
+### 25. Salvador Dental Studio (Caminho das Árvores, Salvador)
+- **WhatsApp:** `(71) 99953-5070` · [Abrir no WhatsApp](https://wa.me/5571999535070)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da Salvador Dental Studio! Sou Arthur Calheira, aqui de Salvador.
+
+Vi o foco de vocês em implantes, próteses e Invisalign 3D no Caminho das Árvores (seg–sex até 18h). Quem pesquisa alinhador ou implante à noite costuma chamar 2 ou 3 clínicas e fechar com a primeira que acolhe bem.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural, sem botões) dentro das regras do CFO que qualifica o paciente, pré-reserva a avaliação e confirma consultas — sem contratar mais gente.
+
+Posso mandar uma simulação rápida de 90s? Se puder encaminhar à gestão, agradeço!
+```
+
+### 26. SMIL Odontologia (Itaigara / Pituba Parque Center, Salvador)
+- **WhatsApp:** `(71) 99270-1910` · [Abrir no WhatsApp](https://wa.me/5571992701910)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da SMIL Odontologia! Sou Arthur Calheira, aqui de Salvador.
+
+Vi que vocês unem 8 especialidades, urgências e vários convênios no Itaigara — e até publicaram no blog sobre IA na odontologia! Imagino o volume de dúvidas repetidas na recepção entre particular, convênio e encaixes fora das 8h–17h.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural) dentro das regras do CFO que faz essa triagem, pré-reserva a avaliação e confirma consultas — sem precisar aumentar a equipe.
+
+Posso mandar uma simulação de 90s? Se puder repassar à gestão, agradeço muito!
+```
+
+### 27. Centro de Estética Avançada Aline Andrade (Jardim Armação, Salvador)
+- **WhatsApp:** `(71) 99258-5499` · [Abrir no WhatsApp](https://wa.me/5571992585499)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto#estetica`
+```text
+Olá, equipe da Aline Andrade Estética! Sou Arthur Calheira, aqui de Salvador.
+
+Vi o espaço de vocês no Jardim Armação reunindo estética facial, corporal e salão. Com tanta variedade de procedimentos, a recepção costuma gastar horas respondendo dúvidas repetidas e correndo atrás de confirmação de agenda.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural, sem menu numérico) dentro das regras éticas da área que acolhe, separa o procedimento e pré-reserva a avaliação — sem precisar contratar mais gente.
+
+Posso mandar uma simulação de 90s? Se puder encaminhar à Aline ou à gestão, agradeço!
+```
+
+### 28. Clínica Odontológica Carvalho (Brotas / Hospital da Bahia, Salvador)
+- **WhatsApp:** `(71) 99949-1460` · [Abrir no WhatsApp](https://wa.me/5571999491460)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da Clínica Carvalho! Sou Arthur Calheira, aqui de Salvador.
+
+Vi o trabalho do Dr. Leonardo em odontologia estética e reabilitação (em Brotas e no Hospital da Bahia). Entre dois endereços, balcão e WhatsApp à noite, manter resposta rápida e agenda confirmada costuma pesar na recepção.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural) dentro das regras do CFO que qualifica o interesse, pré-reserva a avaliação na unidade certa e confirma consultas — sem precisar aumentar a equipe.
+
+Posso mandar uma simulação de 90s? Se puder repassar ao responsável, agradeço!
+```
+
+### 29. Salvador Dentista — Dra. Rosana Fonseca & Dra. Rafaela Lopes (Salvador)
+- **WhatsApp:** `(71) 98921-1052` · [Abrir no WhatsApp](https://wa.me/5571989211052)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da Dra. Rosana e Dra. Rafaela! Sou Arthur Calheira, aqui de Salvador.
+
+Vi o trabalho forte de vocês no site captando pacientes por bairro em Salvador para implantes, protocolo, lentes e alinhadores. Quando esse paciente chama no WhatsApp fora do horário comercial, cada minuto conta para fechar a avaliação.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural) dentro das regras do CFO que acolhe na hora, qualifica o tratamento e entrega tudo organizado para agendar — sem aumentar a folha.
+
+Posso mandar uma simulação de 90s? Se puder repassar às doutoras, agradeço!
+```
+
+### 30. Perform OdontoVilas (Vilas do Atlântico, Lauro de Freitas)
+- **WhatsApp:** `(71) 99620-7419` · [Abrir no WhatsApp](https://wa.me/5571996207419)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da Perform OdontoVilas! Sou Arthur Calheira, aqui da RMS.
+
+Vi o destaque de vocês em Vilas do Atlântico (nota 5,0 com 172 avaliações) unindo especialidades e emergência 24h. Atender quem chama de madrugada com dor e ainda qualificar pacientes de avaliação sem sobrecarregar a equipe é um desafio grande.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural, sem botões) dentro das regras do CFO que faz essa triagem na hora, separa urgência de avaliação e confirma agenda — sem contratar mais gente.
+
+Posso mandar uma simulação rápida de 90s? Se puder encaminhar à gestão, agradeço!
+```
+
+### 31. Bioimplan — Clínica Odontológica (Centro, Lauro de Freitas)
+- **WhatsApp:** `(71) 98195-6311` · [Abrir no WhatsApp](https://wa.me/5571981956311)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da Bioimplan! Sou Arthur Calheira, aqui da RMS.
+
+Vi o foco de vocês em implantes dentários e prótese protocolo aí em Lauro de Freitas. Nesse perfil de tratamento de alto valor, muita gente pesquisa à noite ou no fim de semana — e perder o timing do primeiro contato custa caro.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural) dentro das regras do CFO que acolhe o paciente na hora, pré-reserva a avaliação e confirma horários — sem precisar aumentar a recepção.
+
+Posso mandar uma simulação de 90s? Se puder encaminhar ao responsável, agradeço!
+```
+
+### 32. Villas Dental Clinic (Vilas do Atlântico, Lauro de Freitas)
+- **WhatsApp:** `(71) 99309-1118` · [Abrir no WhatsApp](https://wa.me/5571993091118)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da Villas Dental Clinic! Sou Arthur Calheira, aqui da RMS.
+
+Vi a clínica de vocês aí na Av. Praia de Itapuã, em Vilas do Atlântico. Sei quanto a recepção fica dividida entre atender quem chega no balcão, responder WhatsApp rápido e atender o telefone fixo sem deixar ninguém esperando.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural, sem menu de números) dentro das regras do CFO que qualifica o paciente, pré-reserva a avaliação e reduz faltas — sem precisar contratar mais gente.
+
+Posso mandar uma simulação de 90s? Se puder encaminhar à gestão, agradeço!
+```
+
+### 33. Integra Dental Care (Vilas do Atlântico, Lauro de Freitas)
+- **WhatsApp:** `(71) 99415-8287` · [Abrir no WhatsApp](https://wa.me/5571994158287)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto`
+```text
+Olá, equipe da Integra Dental Care! Sou Arthur Calheira, aqui da RMS.
+
+Vi o atendimento de urgência 24h e especialidades de vocês no Vilas Trade Center. Entre ligações e mensagens de urgência fora do horário e pacientes buscando avaliação, responder em segundos faz toda a diferença na conversão.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural) dentro das regras do CFO que faz a triagem imediata, separa urgência de consulta agendada e entrega tudo pronto para a equipe — sem aumentar a folha.
+
+Posso mandar uma simulação de 90s? Se puder repassar ao responsável, agradeço!
+```
+
+### 34. Clínica Floyell Estética Avançada (Lauro de Freitas)
+- **WhatsApp:** `(71) 99616-9808` · [Abrir no WhatsApp](https://wa.me/5571996169808)
+- **Demo (só na Msg 2):** `https://demos-atendimento-ba.vercel.app/odonto#estetica`
+```text
+Olá, equipe da Clínica Floyell! Sou Arthur Calheira, aqui da RMS.
+
+Vi o trabalho de vocês em estética avançada e harmonização facial aí em Lauro de Freitas. Nesse segmento, muita cliente manda mensagem à noite ou no fim de semana perguntando sobre procedimentos — e se demora para responder, acaba indo para outra clínica.
+
+Monto um atendimento 24h no WhatsApp e por ligação (voz natural, sem botões) dentro das regras do CFM/CFO que acolhe, pré-reserva a avaliação e confirma horários — sem precisar contratar mais gente.
+
+Posso mandar uma simulação rápida de 90s? Se puder encaminhar à gestão, agradeço!
 ```
 
 ---
