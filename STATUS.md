@@ -1,18 +1,20 @@
 # Status do projeto
 
-> **Leia isto primeiro ao retomar o trabalho.** Atualizado em 08/12/2026, após o
-> disparo do Lote 1 no WhatsApp e a expansão do Lote 3 (Odonto/Estética). Atualize
-> a cada sessão (decisões novas, o que mudou, próximos passos).
+> **Leia isto primeiro ao retomar o trabalho.** Atualizado em 11/12/2026, no
+> fechamento da sessão após os 3 primeiros pedidos de demo e a validação da
+> copy curta "Fura-Recepção". Atualize a cada sessão (decisões novas, o que
+> mudou, próximos passos).
 
 ## Onde estamos, em uma frase
 
-O agente agora é **multi-nicho** (perfis prontos para **Energia Solar**,
-**Odontologia/Estética** e **Advocacia Previdenciária**), com **transcrição de
-áudio no WhatsApp**, **webhook de Voz IA (`/webhook/voz`)** integrado ao painel,
-**44 testes passando** e **build Docker validado** nos 3 perfis; e a frente
-comercial/prospecção na **RMS/BA** está em execução com 3 demos públicas na
-Vercel, **17 e-mails frios**, **Lote 1 (9 mensagens WhatsApp) enviado em 08/12**,
-**Lote 2 (13 duplo-toques pós-e-mail)** e **Lote 3 (+10 novas clínicas Odonto/Estética + 2 números verificados = 12 alvos)** prontos no CRM (41 alvos ao todo).
+O agente é **multi-nicho** (**Energia Solar**, **Odontologia/Estética** e
+**Advocacia Previdenciária**), com **transcrição de áudio**, **webhook de Voz IA
+(`/webhook/voz`)**, **44 testes passando** e **Docker validado**; na frente
+comercial na **RMS/BA** (41 alvos no CRM), já temos **3 pedidos de demo
+recebidos** (**Camaçari Sol & Energia**, **PHD Energia Solar** e **Aline Andrade
+Estética**), validando que a copy curta **"Fura-Recepção"** destravou clínicas
+em 25 min. O próximo objetivo é converter esses leads quentes em reuniões de
+15 min e fechar o 1º piloto pago (sem contrato jurídico formal na etapa piloto).
 
 ## Decisões tomadas
 
@@ -55,10 +57,10 @@ Vercel, **17 e-mails frios**, **Lote 1 (9 mensagens WhatsApp) enviado em 08/12**
 
 ### Vendas e prospecção — RMS/BA (prioridade)
 1. [x] Criar e publicar na Vercel as 3 demos clicáveis (`https://demos-atendimento-ba.vercel.app`)
-2. [x] Enviar **Lote 1 no WhatsApp** (9 empresas sem e-mail, enviado em 08/12/2026) e atualizar [`07-prospeccao/prospects.csv`](07-prospeccao/prospects.csv)
-3. [ ] Enviar **Lote 2 no WhatsApp** (13 empresas pós-e-mail em 24–48h para quem não respondeu ao e-mail) e monitorar respostas dos 17 e-mails ([`07-prospeccao/onda-emails-rms.md`](07-prospeccao/onda-emails-rms.md))
-4. [ ] Disparar **Lote 3 no WhatsApp** (12 clínicas Odonto/Estética verificadas na RMS/BA — 6 por dia útil) e follow-up único do Lote 1 em 11/12
-5. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e enviar proposta de Piloto 30 dias ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md))
+2. [x] Enviar **Lote 1 no WhatsApp** (9 empresas, 08/12) + pesquisa de copy B2B 2026 + reescrita do **Lote 3** no formato curto **"Fura-Recepção"** (12 clínicas Odonto/Estética com nomes dos decisores)
+3. [ ] Acompanhar e converter as **3 demos já enviadas** (**Camaçari Sol & Energia**, **PHD Energia Solar** e **Aline Andrade Estética** — follow-up com Deise em 14/12) em chamadas de 15 min
+4. [ ] Enviar **Lote 3 — Bloco B** (6 clínicas restantes), follow-up único nos 8 sem resposta do Lote 1 e testar Direct no Instagram (`@dentare.odonto.clinica`, `@salvadordentalstudio`, `@performodontovilas`) + abordagem quente na **VT Odontologia**
+5. [ ] Rodar reuniões de diagnóstico ([`03-comercial/roteiro-diagnostico.md`](03-comercial/roteiro-diagnostico.md)) e fechar 1º Piloto 30 dias com combinado simples de 1 página ([`03-comercial/modelo-proposta.md`](03-comercial/modelo-proposta.md), sem contrato jurídico formal por enquanto)
 
 ### Agente e Voz (técnico)
 1. [x] Refatorar agente para multi-nicho com perfis prontos (Energia Solar, Odontologia/Estética, Previdenciário)
@@ -116,3 +118,4 @@ Instalar Python e VS Code, criar o `agente/.env` com a chave e escolher `EMPRESA
 | 27–28/10/2026 | Primeira sessão: estrutura do projeto, escolha do nicho e do produto, demo, pesquisa de mercado, prospecção de 68 escritórios, mensagens de abordagem, sugestão de nome, agente completo no código (painel, avisos, documentos, deploy, conversas de teste), checklist do piloto e rascunho de contrato |
 | 07/12/2026 | Retomada do projeto: reconstrução completa da frente comercial e de prospecção na RMS/BA (3 nichos: Odonto/Estética, Energia Solar e Advocacia), 3 demos publicadas na Vercel, 17 e-mails frios personalizados e evolução técnica do agente para multi-nicho + transcrição de áudio (Whisper/Groq) + webhook de Voz IA (`/webhook/voz`) + SQLite WAL + build/smoke test Docker validado (44 testes passando) |
 | 08/12/2026 | Refinamento dos scripts de WhatsApp (PR #4), disparo concluído do **Lote 1 (9 empresas sem e-mail)** marcado como `contatado` no `prospects.csv`, liberação do **Lote 2 (13 duplo-toques pós-e-mail)** e expansão do **Lote 3 (+10 novas clínicas Odonto/Estética + 2 números verificados nos sites oficiais = 12 alvos prontos)**, elevando o CRM para 41 empresas na RMS/BA |
+| 10–11/12/2026 | **3 pedidos de demo recebidos:** **Camaçari Sol & Energia** (08/12), **PHD Energia Solar** (10/12) e **Aline Andrade Estética** (10/12, via Deise em 25 min); pesquisa de copywriting B2B 2026; reescrita do **Lote 3** no formato curto **"Fura-Recepção"** (~50 palavras, nomes reais dos sócios/doutores, sem gatilho de defesa da recepção) + **Mensagem 2 Anti-Vácuo**; decisão de manter teste equilibrado entre Odonto/Estética e Energia Solar até o 1º piloto pago (sem contrato jurídico formal no piloto); preparação da abordagem quente para a **VT Odontologia** |
